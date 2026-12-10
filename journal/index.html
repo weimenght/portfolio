@@ -116,6 +116,18 @@ html:lang(zh) #journal-main .entry-situation,html:lang(zh-Hant) #journal-main .e
 #journal-main .release-trace button[aria-pressed="true"]{border-bottom-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
 #journal-main .release-trace .trace-version{font:500 22px/1.3 var(--wm-serif)}
 
+
+/* Let the next reflection emerge once, without changing document layout. */
+@media screen and (prefers-reduced-motion:no-preference){
+ #journal-main .journal-section article[data-reading-reveal="pending"]{opacity:0;transform:translateY(12px)}
+ #journal-main .journal-section article[data-reading-reveal="arriving"]{animation:wm-reading-arrival 520ms cubic-bezier(.2,.65,.3,1) both}
+ #journal-main .journal-section article[data-reading-reveal]:is(:target,:focus-within){opacity:1;transform:none;animation:none}
+ @keyframes wm-reading-arrival{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+@media print,(prefers-reduced-motion:reduce){
+ #journal-main .journal-section article[data-reading-reveal]{opacity:1!important;transform:none!important;animation:none!important}
+}
+
 </style><meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)"><style id="fb-dark">
 :root{color-scheme:light dark}
 @media (prefers-color-scheme: dark){
@@ -224,6 +236,44 @@ index.addEventListener("click",event=>{
 });
 if(location.hash==="#journey"){document.getElementById("journey").scrollIntoView();}
 document.documentElement.classList.add("journal-ready");
+
+/* Progressive reading: full semantic HTML stays in the document. No network
+   requests, layout changes, scroll interception or persistent reading state. */
+(function(){
+ const entries=articles(),motion=matchMedia("(prefers-reduced-motion: reduce)");
+ if(!entries.length||motion.matches||typeof requestAnimationFrame!=="function")return;
+ const pending=new Set();let frame=0;
+ function reveal(entry,animate){
+  pending.delete(entry);
+  if(animate&&!motion.matches){
+   entry.dataset.readingReveal="arriving";
+   entry.addEventListener("animationend",()=>{delete entry.dataset.readingReveal;},{once:true});
+   // Also clean up if an animation is interrupted by focus or a media change.
+   setTimeout(()=>{if(entry.dataset.readingReveal==="arriving")delete entry.dataset.readingReveal;},700);
+  }else delete entry.dataset.readingReveal;
+ }
+ function scan(animate=true){
+  frame=0;
+  const edge=innerHeight+48;
+  for(const entry of pending)if(entry.getBoundingClientRect().top<=edge)reveal(entry,animate);
+  if(!pending.size){window.removeEventListener("scroll",queue);window.removeEventListener("resize",queue);}
+ }
+ function queue(){if(pending.size&&!frame)frame=requestAnimationFrame(()=>scan(true));}
+ function target(){
+  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+  const node=document.getElementById(id),entry=node?.closest(".journal-section article");
+  if(entry){for(const item of entries){if(pending.has(item)||item.hasAttribute("data-reading-reveal"))reveal(item,false);if(item===entry)break;}}
+ }
+ // Mark only entries entirely below the initial view; the first is always readable.
+ for(const entry of entries.slice(1))if(entry.getBoundingClientRect().top>innerHeight+48){pending.add(entry);entry.dataset.readingReveal="pending";}
+ window.addEventListener("scroll",queue,{passive:true});window.addEventListener("resize",queue,{passive:true});
+ window.addEventListener("hashchange",target);
+ document.addEventListener("focusin",event=>{const entry=event.target.closest?.(".journal-section article");if(entry&&(pending.has(entry)||entry.hasAttribute("data-reading-reveal")))reveal(entry,false);});
+ motion.addEventListener?.("change",()=>{if(motion.matches){for(const entry of entries)reveal(entry,false);scan(false);}});
+ window.addEventListener("pageshow",()=>scan(false));
+ target();scan(false);
+})();
+
 
 /* Self-contained, optional studies. No storage, remote calls or analytics. */
 const artefactWords={"curtain":["Experience the opening","体验开场","體驗開場","Experimentar la apertura","Experimentar l’obertura"],"curtainIntro":["I wanted to recreate the moment of anticipation. Listen to the music build, then take control of the curtain.","我想重现那一刻的期待。听音乐逐渐推向高潮，再接管幕布。","我想重現那一刻的期待。聽音樂逐漸推向高潮，再接管幕布。","Quería recrear la expectación del momento. Escucha cómo crece la música y toma el control del telón.","Volia recrear l’expectació del moment. Escolta com creix la música i pren el control del teló."],"sound":["Play with music","播放音乐","播放音樂","Con música","Amb música"],"begin":["Begin","开始","開始","Empezar","Començar"],"stop":["Stop / reset","停止／重置","停止／重設","Parar / reiniciar","Atura / reinicia"],"control":["Take human control","手动接管","手動接管","Tomar el control","Pren el control"],"progress":["Participant progress","参与进度","參與進度","Progreso de participantes","Progrés dels participants"],"idle":["The stage is waiting.","舞台正在等待。","舞台正在等待。","El escenario está esperando.","L’escenari espera."],"running":["The opening builds.","开场逐渐展开。","開場逐漸展開。","La apertura va tomando forma.","L’obertura va prenent forma."],"stalled":["100% reached. The curtain is still almost closed.","进度已达 100%，幕布却几乎没有打开。","進度已達 100%，幕布卻幾乎沒有打開。","100 % alcanzado. El telón sigue casi cerrado.","100 % assolit. El teló continua gairebé tancat."],"revealed":["The human-controlled fallback changes the outcome.","人工接管的备用方案改变了结果。","人工接管的備用方案改變了結果。","La alternativa bajo control humano cambia el resultado.","L’alternativa sota control humà canvia el resultat."],"soundUnavailable":["Audio is unavailable. The visual study still works.","无法播放声音，仍可体验视觉演示。","無法播放聲音，仍可體驗視覺演示。","El audio no está disponible. La experiencia visual sigue funcionando.","L’àudio no està disponible. L’experiència visual continua funcionant."],"group":["Before you hear the room","听见他人的意见之前","聽見他人的意見之前","Antes de escuchar al grupo","Abans d’escoltar el grup"],"groupIntro":["I wanted to understand how other people's choices might influence my own. Try making a choice before you see theirs.","我想理解他人的选择如何影响自己的判断。试着先选择，再看他们的答案。","我想理解他人的選擇如何影響自己的判斷。試着先選擇，再看他們的答案。","Quería entender cómo las elecciones ajenas podían influir en la mía. Elige antes de ver las de los demás.","Volia entendre com les tries dels altres podien influir en la meva. Tria abans de veure les dels altres."],"dilemma":["A group has ten minutes to solve a problem. What comes first?","小组只有十分钟解决问题。应先做什么？","小組只有十分鐘解決問題。應先做甚麼？","Un grupo tiene diez minutos para resolver un problema. ¿Qué va primero?","Un grup té deu minuts per resoldre un problema. Què va primer?"],"a":["Individual thinking","个人思考","個人思考","Reflexión individual","Reflexió individual"],"b":["Open discussion","公开讨论","公開討論","Debate abierto","Debat obert"],"groupReveal":["Imagine these four colleagues have made their choices:","想象这四位同事已经作出选择：","想像這四位同事已經作出選擇：","Imagina que estos cuatro compañeros han elegido:","Imagina que aquests quatre companys han triat:"],"chooseAgain":["Would you keep your choice or change it?","你会保留原来的选择，还是改变？","你會保留原來的選擇，還是改變？","¿Mantendrías tu elección o la cambiarías?","Mantindries la tria o la canviaries?"],"stayed":["You kept your choice. What evidence would make you reconsider?","你保留了选择。什么证据会让你重新考虑？","你保留了選擇。甚麼證據會讓你重新考慮？","Has mantenido tu elección. ¿Qué evidencia te haría reconsiderarla?","Has mantingut la tria. Quina evidència et faria reconsiderar-la?"],"changed":["You changed your choice. Was it the reasons, or the visible majority?","你改变了选择。是因为理由，还是因为看到了多数人的选择？","你改變了選擇。是因為理由，還是因為看見了多數人的選擇？","Has cambiado tu elección. ¿Han sido las razones o la mayoría visible?","Has canviat la tria. Han estat les raons o la majoria visible?"],"reset":["Try again","再试一次","再試一次","Probar de nuevo","Torna-ho a provar"],"subtext":["The same words, a different scene","相同的话，不同的场景","相同的話，不同的場景","Las mismas palabras, otra escena","Les mateixes paraules, una altra escena"],"subIntro":["I wanted to see how much could be communicated without changing a line of dialogue. Watch the two people, especially their gaze and hands.","我想看看不改变一句台词，也能传递多少信息。观察两个人，尤其是眼神和双手。","我想看看不改變一句台詞，也能傳遞多少資訊。觀察兩個人，尤其是眼神和雙手。","Quería ver cuánto se puede comunicar sin cambiar una línea de diálogo. Observa a las dos personas, sobre todo sus miradas y manos.","Volia veure quant es pot comunicar sense canviar una línia de diàleg. Observa les dues persones, sobretot les mirades i les mans."],"line":["“Of course.”","「当然。」","「當然。」","«Por supuesto.»","«És clar.»"],"sceneA":["Scene A","场景 A","場景 A","Escena A","Escena A"],"sceneB":["Scene B","场景 B","場景 B","Escena B","Escena B"],"cueA":["They turn towards one another. Their hands are open and their eyes meet.","两人转向彼此，手自然张开，目光相遇。","兩人轉向彼此，手自然張開，目光相遇。","Se vuelven el uno hacia el otro. Las manos están abiertas y sus miradas se encuentran.","Es giren l’un cap a l’altre. Tenen les mans obertes i es troben les mirades."],"cueB":["One person turns away, looking down at a cup held close to the body.","一人转开身子，低头看着紧握在身前的杯子。","一人轉開身子，低頭看着緊握在身前的杯子。","Una persona se aparta y baja la mirada hacia una taza que sostiene cerca del cuerpo.","Una persona es gira i abaixa la mirada cap a una tassa que sosté a prop del cos."],"subQ":["What did the line mean to you in each scene? Nothing in the dialogue changed.","在两个场景里，你如何理解这句话？台词本身没有改变。","在兩個場景裏，你如何理解這句話？台詞本身沒有改變。","¿Qué significó la frase para ti en cada escena? El diálogo no cambió.","Què ha significat la frase per a tu en cada escena? El diàleg no ha canviat."],"delivery":["Follow a change to the reader","追踪一次更改如何抵达读者","追蹤一次更改如何抵達讀者","Sigue un cambio hasta el lector","Segueix un canvi fins al lector"],"deliveryIntro":["I wanted to trace the journey of a change. Imagine that the source has been updated, but the reader still sees the old version. Follow each step.","我想追踪一次更改的旅程。想象源代码已经更新，但读者仍看到旧版本。逐步查看。","我想追蹤一次更改的旅程。想像源碼已經更新，但讀者仍看到舊版本。逐步查看。","Quería seguir el recorrido de un cambio. Imagina que la fuente se ha actualizado, pero el lector aún ve la versión anterior. Sigue cada paso.","Volia seguir el recorregut d’un canvi. Imagina que la font s’ha actualitzat, però el lector encara veu la versió anterior. Segueix cada pas."],"src":["Source","源代码","源碼","Fuente","Font"],"build":["Build","构建","建置","Compilación","Compilació"],"host":["Hosting","托管","託管","Alojamiento","Allotjament"],"reader":["Reader","读者","讀者","Lector","Lector"],"srcResult":["The new revision is merged (v2). This proves only that the source changed.","新版本 v2 已合并。这只能证明源代码发生了改变。","新版本 v2 已合併。這只能證明源碼發生了改變。","La revisión nueva se ha integrado (v2). Solo demuestra que la fuente cambió.","La revisió nova s’ha integrat (v2). Només demostra que la font ha canviat."],"buildResult":["The build contains v2. The output exists, but has not necessarily been delivered.","构建产物包含 v2。产物存在，但不一定已送达。","建置產物包含 v2。產物存在，但不一定已送達。","La compilación contiene v2. El resultado existe, pero no necesariamente se ha entregado.","La compilació conté v2. El resultat existeix, però no necessàriament s’ha lliurat."],"hostResult":["Hosting still serves v1. Publication is the missing step.","托管仍提供 v1。缺少的是发布步骤。","託管仍提供 v1。缺少的是發布步驟。","El alojamiento aún sirve v1. Falta publicar.","L’allotjament encara serveix v1. Falta publicar."],"readerResult":["The reader receives v1. A live check is the evidence that matters.","读者收到 v1。真正重要的证据来自线上验证。","讀者收到 v1。真正重要的證據來自線上驗證。","El lector recibe v1. La comprobación en directo es la evidencia que importa.","El lector rep v1. La comprovació en directe és l’evidència que importa."],"publish":["Simulate publication","模拟发布","模擬發布","Simular la publicación","Simula la publicació"],"live":["The reader now receives v2. Source, build, hosting and delivery agree.","读者现在收到 v2。源代码、构建、托管与交付一致。","讀者現在收到 v2。源碼、建置、託管與交付一致。","El lector recibe ahora v2. Fuente, compilación, alojamiento y entrega coinciden.","El lector rep ara v2. Font, compilació, allotjament i lliurament coincideixen."]};
