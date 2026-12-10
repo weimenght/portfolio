@@ -265,6 +265,19 @@
     @media (max-width:380px) { .wk-shelf i { gap:2px; max-width:60%; } .wk-shelf b { width:6px; height:6px; } .wk-sky { gap:6px; padding:0 8px; } .wk-bd { gap:5px; grid-template-columns:repeat(var(--c),8px); } .wk-bd b { width:8px; } }
     /* 04: the email goes coral too */
     #contact a[href^="mailto"]:hover { background:#E2553F !important; }
+
+    /* A quiet footnote to the Reality statement. Top-layer popover escapes the flipping card. */
+    .reality-closing{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
+    .reality-closing>p{margin:0;min-width:0}
+    #reality-journal-link{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;flex:0 0 44px;color:#DA8462;text-decoration:none;border-radius:50%;background:transparent;cursor:pointer}
+    #reality-journal-link:hover,#reality-journal-link:focus-visible{background:rgba(218,132,98,.12);outline:1px solid currentColor;outline-offset:-3px}
+    #reality-journal-pop{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(320px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:18px 20px;border:1px solid #DED4C4;border-radius:8px;background:#FBF8F2;color:#241F1B;font:400 14px/1.55 Figtree,system-ui,sans-serif;white-space:normal;text-align:left;box-shadow:0 12px 36px rgba(0,0,0,.16);cursor:default;user-select:text}
+    #reality-journal-pop:not(:popover-open){display:none}
+    #reality-journal-title{font:600 12px/1.4 Figtree,system-ui,sans-serif;color:#A4442B;margin:0 0 8px;letter-spacing:.04em}
+    #reality-journal-note{margin:0 0 8px;color:inherit;font:inherit}
+    #reality-journal-go{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#A4442B;font:600 13px/1.4 Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+    @media(prefers-color-scheme:dark){#reality-journal-pop{background:#221E1A;color:#EDE6DA;border-color:#514238}#reality-journal-title,#reality-journal-go{color:#DA8462}}
+    @media print{#reality-journal-link,#reality-journal-pop{display:none!important}}
 </style>
   <script>document.documentElement.classList.add('js');</script>
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)"><style id="fb-dark">
@@ -375,7 +388,7 @@ img{filter:none}
 
       <div id="identity-viewport" class="flip-viewport w-full cursor-pointer select-none"
            role="button" tabindex="0" aria-label="Flip card" onclick="toggleCardFace()"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCardFace();}">
+           onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();toggleCardFace();}">
         <div class="flip-inner">
 
           <!-- Front -->
@@ -409,9 +422,15 @@ img{filter:none}
                 I'm allergic to stock photos of models laughing in glass conference rooms. Adults never lose their appetite for learning — they lose patience with training that feels like paperwork. And the best teacher in the room is usually the colleague sitting next to you. My job is to give them a good reason to come together, something worth talking about, and enough room to learn from one another.
               </p>
             </div>
-            <p class="pt-4 border-t border-white/10 font-serif italic text-lg sm:text-xl text-white/85" data-i18n="realityFooter">
-              People are the point.
-            </p>
+            <div class="reality-closing pt-4 border-t border-white/10">
+              <p class="font-serif italic text-lg sm:text-xl text-white/85" data-i18n="realityFooter">People are the point.</p>
+              <a id="reality-journal-link" class="reality-journal-link" href="/journal/" aria-label="Three Literacies experiment — Read the learning journal" aria-describedby="reality-journal-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3.1-1.2 5.8-.7 8 1.2 2.2-1.9 4.9-2.4 8-1.2v13c-3.1-1.2-5.8-.7-8 1.2-2.2-1.9-4.9-2.4-8-1.2zM12 6.7v13"/><path d="M16.5 2.5v4m-2-2h4" stroke-width="1.3"/></svg></a>
+              <div id="reality-journal-pop" class="reality-journal-pop" popover="auto" aria-labelledby="reality-journal-title">
+                <p id="reality-journal-title">Three Literacies experiment</p>
+                <p id="reality-journal-note">I’m exploring how technology, human experience and creative practice can work together to create better conditions for people to learn from one another. I learn by building, reflecting and testing ideas in real experiences.</p>
+                <a id="reality-journal-go" href="/journal/">Read the learning journal <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -741,6 +760,53 @@ img{filter:none}
     const TAB_ON  = 'tab px-3 py-1 rounded-md transition-all bg-ink text-white shadow-sm';
     const TAB_OFF = 'tab px-3 py-1 rounded-md transition-all text-muted hover:text-ink';
 
+
+    /* The journal footnote: hover explains, click follows; touch/keyboard can open it first. */
+    const realityJournalCopy={"en":["Three Literacies experiment","I’m exploring how technology, human experience and creative practice can work together to create better conditions for people to learn from one another. I learn by building, reflecting and testing ideas in real experiences.","Read the learning journal"],"zh":["三种素养实验","我正在探索如何将技术、人类体验与创意实践结合起来，为人们彼此学习创造更好的条件。我通过动手构建、反思和在真实体验中检验想法来学习。","阅读学习日志"],"es":["Experimento de las tres alfabetizaciones","Exploro cómo la tecnología, la experiencia humana y la práctica creativa pueden combinarse para crear mejores condiciones para aprender unos de otros. Aprendo construyendo, reflexionando y poniendo a prueba ideas en experiencias reales.","Leer el diario de aprendizaje"],"zh-Hant":["三種素養實驗","我正在探索如何將科技、人類體驗與創意實踐結合起來，為人們彼此學習創造更好的條件。我透過動手建構、反思和在真實體驗中驗證想法來學習。","閱讀學習日誌"],"ca":["Experiment de les tres literacitats","Exploro com la tecnologia, l’experiència humana i la pràctica creativa poden combinar-se per crear millors condicions per aprendre els uns dels altres. Aprenc construint, reflexionant i posant a prova idees en experiències reals.","Llegir el diari d’aprenentatge"]};
+    function syncRealityJournal(lang){
+      const words=realityJournalCopy[lang]||realityJournalCopy.en;
+      const a=document.getElementById('reality-journal-link');
+      document.getElementById('reality-journal-title').textContent=words[0];
+      document.getElementById('reality-journal-note').textContent=words[1];
+      const go=document.getElementById('reality-journal-go');go.firstChild.textContent=words[2]+' ';
+      a.setAttribute('aria-label',words[0]+' — '+words[2]);
+      if(document.getElementById('reality-journal-pop').matches(':popover-open'))positionRealityJournal();
+    }
+    function positionRealityJournal(){
+      const a=document.getElementById('reality-journal-link'),p=document.getElementById('reality-journal-pop');
+      if(!p.matches(':popover-open'))return;
+      const r=a.getBoundingClientRect(),b=p.getBoundingClientRect(),g=16;
+      p.style.left=Math.max(g,Math.min(r.left,innerWidth-b.width-g))+'px';
+      const top=r.top-b.height-5>=g?r.top-b.height-5:r.bottom+5;
+      p.style.top=Math.max(g,Math.min(top,innerHeight-b.height-g))+'px';
+    }
+    function closeRealityJournal(){
+      const p=document.getElementById('reality-journal-pop');
+      if(p&&typeof p.hidePopover==='function'&&p.matches(':popover-open'))p.hidePopover();
+    }
+    function bindRealityJournal(){
+      const a=document.getElementById('reality-journal-link'),p=document.getElementById('reality-journal-pop'),go=document.getElementById('reality-journal-go');
+      a.addEventListener('click',e=>e.stopPropagation());
+      p.addEventListener('click',e=>e.stopPropagation());
+      if(typeof p.showPopover!=='function')return;
+      a.setAttribute('aria-controls',p.id);a.setAttribute('aria-expanded','false');
+      let timer=0,pinned=false;
+      const open=()=>{clearTimeout(timer);if(!p.matches(':popover-open'))p.showPopover();a.setAttribute('aria-expanded','true');positionRealityJournal();};
+      const later=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!pinned&&!p.contains(document.activeElement)&&document.activeElement!==a)closeRealityJournal();},200);};
+      a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover: hover)').matches)open();});
+      a.addEventListener('pointerleave',later);
+      p.addEventListener('pointerenter',()=>clearTimeout(timer));p.addEventListener('pointerleave',later);
+      a.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        if(p.matches(':popover-open')&&(pinned||e.detail>0&&matchMedia('(hover: hover) and (pointer: fine)').matches))return;
+        e.preventDefault();pinned=true;open();if(e.detail===0)go.focus({preventScroll:true});
+      });
+      p.addEventListener('toggle',()=>{const shown=p.matches(':popover-open');a.setAttribute('aria-expanded',String(shown));if(!shown){pinned=false;clearTimeout(timer);}});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.matches(':popover-open')){e.preventDefault();const restore=p.contains(document.activeElement);closeRealityJournal();if(restore)a.focus({preventScroll:true});}});
+      window.addEventListener('resize',positionRealityJournal);
+      window.addEventListener('scroll',()=>{if(p.matches(':popover-open'))closeRealityJournal();},{passive:true});
+    }
+
     function setCardFace(face) {
       isFlipped = face === 'reality';
       document.getElementById('identity-viewport').classList.toggle('flipped', isFlipped);
@@ -751,6 +817,9 @@ img{filter:none}
       r.setAttribute('aria-pressed', String(isFlipped));
       document.getElementById('face-formal').setAttribute('aria-hidden', String(isFlipped));
       document.getElementById('face-reality').setAttribute('aria-hidden', String(!isFlipped));
+      document.getElementById('face-reality').toggleAttribute('inert', !isFlipped);
+      document.getElementById('face-formal').toggleAttribute('inert', isFlipped);
+      if(!isFlipped)closeRealityJournal();
     }
     function toggleCardFace() { setCardFace(isFlipped ? 'formal' : 'reality'); }
 
@@ -790,6 +859,7 @@ img{filter:none}
     function setLanguage(lang) {
       if (!translations[lang]) return;
       currentLang = lang;
+      syncRealityJournal(lang);
       document.documentElement.lang = (/*i18n*/lang === 'zh' ? 'zh-CN' : (lang === "zh-Hant" ? "zh-TW" : lang));
       document.getElementById('page-title').textContent = t().pageTitle;
       document.getElementById('lang-btn-label').textContent = langLabels[lang];
@@ -848,6 +918,7 @@ img{filter:none}
 
     /* ---------- Init ---------- */
     document.getElementById('current-year').textContent = new Date().getFullYear();
+    bindRealityJournal();
     setCardFace('formal');
     (function init() {
       let saved = null;
