@@ -770,7 +770,8 @@ img{filter:none}
       document.getElementById('reality-journal-note').textContent=words[1];
       const go=document.getElementById('reality-journal-go');go.firstChild.textContent=words[2]+' ';
       a.setAttribute('aria-label',words[0]+' — '+words[2]);
-      if(document.getElementById('reality-journal-pop').matches(':popover-open'))positionRealityJournal();
+      const p=document.getElementById('reality-journal-pop');
+      if(typeof p.showPopover==='function'&&p.matches(':popover-open'))positionRealityJournal();
     }
     function positionRealityJournal(){
       const a=document.getElementById('reality-journal-link'),p=document.getElementById('reality-journal-pop');
@@ -788,7 +789,7 @@ img{filter:none}
       const a=document.getElementById('reality-journal-link'),p=document.getElementById('reality-journal-pop'),go=document.getElementById('reality-journal-go');
       a.addEventListener('click',e=>e.stopPropagation());
       p.addEventListener('click',e=>e.stopPropagation());
-      if(typeof p.showPopover!=='function')return;
+      if(typeof p.showPopover!=='function'){p.hidden=true;return;}
       a.setAttribute('aria-controls',p.id);a.setAttribute('aria-expanded','false');
       let timer=0,pinned=false;
       const open=()=>{clearTimeout(timer);if(!p.matches(':popover-open'))p.showPopover();a.setAttribute('aria-expanded','true');positionRealityJournal();};
