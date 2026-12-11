@@ -1,0 +1,30 @@
+# Journal editorial and artefact standard
+
+## Language
+
+First-person reflective practitioner prose: experiential inquiry with conceptual precision. A personal essay, research notebook and design journal, not a lecture or marketing page.
+
+- Write in British English by default; localise the meaning naturally into Simplified Chinese, Traditional Chinese (Hong Kong), Spanish and Catalan. Keep technical terms precise.
+- Begin with a concrete situation. Use first-person past tense for what I tried, observed or recognised; use present or future tense for a reflection that informs practice.
+- Distinguish observation from inference, intended action from tested outcome, and simulation from evidence. Do not manufacture personal experiences.
+- Prefer clear, moderately concise sentences, specific nouns and verbs, understated emotion and open questions. Avoid motivational slogans, unsupported generalisations, jargon for its own sake, or an authoritative teacher's voice.
+- Titles are concise conceptual observations grounded in the entry.
+- Artefact voice is complementary: an invitation to investigate, not an instruction to learn. Address the reader directly. Do not restate the situation, exploration or reflection; make an additional distinction, consequence or tension observable. Let the reader interpret before explaining.
+
+## Visual language
+
+Restrained figurative editorial vector illustration with a warm humanist aesthetic. Use organic silhouettes, softly rounded geometry, flat colour planes, minimal tonal shading, expressive but anatomically coherent gestures, and distinct, consistent hair and facial silhouettes. Palette: muted terracotta (#AE796A), sage (#829487), ochre (#B2A17B), taupe (#B69E85), cream (#E9DECE), charcoal (#403B38). Maintain contrast in light and dark mode. Do not reduce an entire figure to indicate an unselected state; use a fine selection outline or a labelled control. Keep negative space and visual hierarchy. Avoid cinematic rendering, dashboard chrome, saturated gradients and decorative motion; the theatre is intentionally theatrical because that is the subject of its exercise.
+
+Artefacts are optional reading studies within the journal. Use the same understated ruled accordion, Fraunces/editorial serif for title, prompt and response, Figtree/sans-serif for controls, 6px corner radius, responsive illustrations up to 560px, and 44px minimum touch targets. Selection is indicated by border/underline as well as colour. Provide reversible actions and respect reduced motion. Preserve illustrations as meaningful narrative vignettes, not generic icons or repeated decoration. Keep state local; no remote requests, analytics or persistence.
+
+## Entry 002 — Two identical moments
+
+A comparative, fictional experiment in narrative continuity and software state. Two versions initially show the same observable moment. The reader can look backwards or forwards and switch between a story and an application. The story uses a cup left for an arriving guest or by a departing guest; the application contrasts an acknowledged server write with a premature success message. The subsequent moment exposes the difference. The experiment does not claim these are real incidents or repeat the author's reflection. It invites the reader to specify the detail or verification needed for the next action.
+
+## Existing studies
+
+Preserve the particular mechanic in each study: theatre/audio and human fallback; release inspection; unchanged dialogue with different blocking; individual choice before peer influence; concurrent registration; and independent vs personalised discovery. Consistency concerns the visual/editorial system, not making every exercise behave the same. The foundation portrait is a static illustration, not a simulated activity.
+
+## Maintenance
+
+Preserve original entry dates, prose and multilingual data. Add all interface strings to the existing localisation dictionary; keep meaningful status announcements and keyboard controls. Verify source, deployment and the actual visitor experience separately.
