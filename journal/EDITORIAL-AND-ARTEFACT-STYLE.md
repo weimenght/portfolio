@@ -23,7 +23,7 @@ A comparative, fictional experiment in narrative continuity and software state. 
 
 ## Existing studies
 
-Preserve the particular mechanic in each study: theatre/audio and human fallback; release inspection; unchanged dialogue with different blocking; individual choice before peer influence; concurrent registration; and independent vs personalised discovery. Consistency concerns the visual/editorial system, not making every exercise behave the same. The foundation portrait is a static illustration, not a simulated activity.
+Preserve the particular mechanic in each study: theatre/audio and human fallback; release inspection; unchanged dialogue with different blocking; individual choice before peer influence; concurrent registration; and independent vs personalised discovery. Consistency concerns the visual/editorial system, not making every exercise behave the same. The foundation portrait is an interpretive artefact, not a simulated activity. It reveals how AI translates observed interactions into tentative impressions and visual imagination, while making the limits of those interpretations explicit. Its purpose is not to establish who the author is, but to invite reflection on how AI comes to represent a person. It uses the existing portrait, optional detail selection, evidence-based observations, tentative interpretations, and an explicit distinction between visual invention and factual likeness. Keep the reader free to explore or leave without recording any interaction.
 
 ## Maintenance
 
