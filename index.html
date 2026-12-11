@@ -269,8 +269,17 @@
     /* A quiet footnote to the Reality statement. Top-layer popover escapes the flipping card. */
     .reality-closing{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
     .reality-closing>p{margin:0;min-width:0}
-    #reality-journal-link{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;flex:0 0 44px;color:#DA8462;text-decoration:none;border-radius:50%;background:transparent;cursor:pointer}
-    #reality-journal-link:hover,#reality-journal-link:focus-visible{background:rgba(218,132,98,.12);outline:1px solid currentColor;outline-offset:-3px}
+    .journal-bridge{border-top:1px solid rgba(var(--ink-rgb,23,23,26),.13);padding:18px 0 0;max-width:42rem}
+    #reality-journal-link{display:inline-flex;align-items:center;gap:14px;min-height:44px;max-width:100%;padding:6px 10px 6px 0;color:#A4442B;text-decoration:none;border-radius:6px;cursor:pointer}
+    #reality-journal-link>svg{width:32px;height:32px;flex:none}
+    .journal-trigger-copy{display:grid;gap:3px;min-width:0}
+    #journal-bridge-kicker{font:400 10px/1.4 "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#6B6A70)}
+    #journal-bridge-heading{font:400 25px/1.15 "Instrument Serif",Georgia,serif;color:var(--ink)}
+    #journal-bridge-label{font:600 13px/1.5 Figtree,system-ui,sans-serif}
+    #reality-journal-link:hover #journal-bridge-label{text-decoration:underline;text-underline-offset:3px}
+    #reality-journal-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    @media(prefers-color-scheme:dark){#reality-journal-link{color:#DA8462}}
+    @media print{.journal-bridge{display:none}}
     #reality-journal-pop{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(320px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:18px 20px;border:1px solid #DED4C4;border-radius:8px;background:#FBF8F2;color:#241F1B;font:400 14px/1.55 Figtree,system-ui,sans-serif;white-space:normal;text-align:left;box-shadow:0 12px 36px rgba(0,0,0,.16);cursor:default;user-select:text}
     #reality-journal-pop:not(:popover-open){display:none}
     #reality-journal-title{font:600 12px/1.4 Figtree,system-ui,sans-serif;color:#A4442B;margin:0 0 8px;letter-spacing:.04em}
@@ -424,12 +433,6 @@ img{filter:none}
             </div>
             <div class="reality-closing pt-4 border-t border-white/10">
               <p class="font-serif italic text-lg sm:text-xl text-white/85" data-i18n="realityFooter">People are the point.</p>
-              <a id="reality-journal-link" class="reality-journal-link" href="/journal/" aria-label="Three Literacies experiment — Read the learning journal" aria-describedby="reality-journal-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3.1-1.2 5.8-.7 8 1.2 2.2-1.9 4.9-2.4 8-1.2v13c-3.1-1.2-5.8-.7-8 1.2-2.2-1.9-4.9-2.4-8-1.2zM12 6.7v13"/><path d="M16.5 2.5v4m-2-2h4" stroke-width="1.3"/></svg></a>
-              <div id="reality-journal-pop" class="reality-journal-pop" popover="auto" aria-labelledby="reality-journal-title">
-                <p id="reality-journal-title">Three Literacies experiment</p>
-                <p id="reality-journal-note">I’m exploring how technology, human experience and creative practice can work together to create better conditions for people to learn from one another. I learn by building, reflecting and testing ideas in real experiences.</p>
-                <a id="reality-journal-go" href="/journal/">Read the learning journal <span aria-hidden="true">→</span></a>
-              </div>
             </div>
           </div>
 
@@ -445,6 +448,14 @@ img{filter:none}
         <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-muted sec-lab" data-i18n="methodologyLabel">02 / What I Do</span>
       </div>
       <ol id="whatido" class="wm-list bg-white rounded-3xl border border-line overflow-hidden"></ol>
+      <aside class="journal-bridge" aria-label="Three Literacies">
+              <a id="reality-journal-link" class="reality-journal-link" href="/journal/" aria-label="Three Literacies experiment — Read the learning journal" aria-describedby="reality-journal-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3.1-1.2 5.8-.7 8 1.2 2.2-1.9 4.9-2.4 8-1.2v13c-3.1-1.2-5.8-.7-8 1.2-2.2-1.9-4.9-2.4-8-1.2zM12 6.7v13"/><path d="M16.5 2.5v4m-2-2h4" stroke-width="1.3"/></svg><span class="journal-trigger-copy"><span id="journal-bridge-kicker">An ongoing experiment</span><span id="journal-bridge-heading">Learning by building.</span><span id="journal-bridge-label">Three Literacies <span aria-hidden="true">↗</span></span></span></a>
+              <div id="reality-journal-pop" class="reality-journal-pop" popover="auto" aria-labelledby="reality-journal-title">
+                <p id="reality-journal-title">Three Literacies experiment</p>
+                <p id="reality-journal-note">I’m exploring how technology, human experience and creative practice can work together to create better conditions for people to learn from one another. I learn by building, reflecting and testing ideas in real experiences.</p>
+                <a id="reality-journal-go" href="/journal/">Read the learning journal <span aria-hidden="true">→</span></a>
+              </div>
+      </aside>
     </section>
 
     <!-- 03 PORTFOLIO -->
@@ -763,12 +774,18 @@ img{filter:none}
 
     /* The journal footnote: hover explains, click follows; touch/keyboard can open it first. */
     const realityJournalCopy={"en":["Three Literacies experiment","I’m exploring how technology, human experience and creative practice can work together to create better conditions for people to learn from one another. I learn by building, reflecting and testing ideas in real experiences.","Read the learning journal"],"zh":["三种素养实验","我正在探索如何将技术、人类体验与创意实践结合起来，为人们彼此学习创造更好的条件。我通过动手构建、反思和在真实体验中检验想法来学习。","阅读学习日志"],"es":["Experimento de las tres alfabetizaciones","Exploro cómo la tecnología, la experiencia humana y la práctica creativa pueden combinarse para crear mejores condiciones para aprender unos de otros. Aprendo construyendo, reflexionando y poniendo a prueba ideas en experiencias reales.","Leer el diario de aprendizaje"],"zh-Hant":["三種素養實驗","我正在探索如何將科技、人類體驗與創意實踐結合起來，為人們彼此學習創造更好的條件。我透過動手建構、反思和在真實體驗中驗證想法來學習。","閱讀學習日誌"],"ca":["Experiment de les tres literacitats","Exploro com la tecnologia, l’experiència humana i la pràctica creativa poden combinar-se per crear millors condicions per aprendre els uns dels altres. Aprenc construint, reflexionant i posant a prova idees en experiències reals.","Llegir el diari d’aprenentatge"]};
+    const journalBridgeCopy={en:["An ongoing experiment","Learning by building.","Three Literacies"],zh:["一项持续的实验","在实践中学习。","三种素养"],"zh-Hant":["一項持續的實驗","在實踐中學習。","三種素養"],es:["Un experimento en marcha","Aprender construyendo.","Tres alfabetizaciones"],ca:["Un experiment en curs","Aprendre construint.","Tres literacitats"]};
     function syncRealityJournal(lang){
       const words=realityJournalCopy[lang]||realityJournalCopy.en;
       const a=document.getElementById('reality-journal-link');
       document.getElementById('reality-journal-title').textContent=words[0];
       document.getElementById('reality-journal-note').textContent=words[1];
       const go=document.getElementById('reality-journal-go');go.firstChild.textContent=words[2]+' ';
+      const bridge=journalBridgeCopy[lang]||journalBridgeCopy.en;
+      document.getElementById('journal-bridge-kicker').textContent=bridge[0];
+      document.getElementById('journal-bridge-heading').textContent=bridge[1];
+      document.getElementById('journal-bridge-label').firstChild.textContent=bridge[2]+' ';
+      a.closest('aside').setAttribute('aria-label',bridge[2]);
       a.setAttribute('aria-label',words[0]+' — '+words[2]);
       const p=document.getElementById('reality-journal-pop');
       if(typeof p.showPopover==='function'&&p.matches(':popover-open'))positionRealityJournal();
@@ -787,8 +804,6 @@ img{filter:none}
     }
     function bindRealityJournal(){
       const a=document.getElementById('reality-journal-link'),p=document.getElementById('reality-journal-pop'),go=document.getElementById('reality-journal-go');
-      a.addEventListener('click',e=>e.stopPropagation());
-      p.addEventListener('click',e=>e.stopPropagation());
       if(typeof p.showPopover!=='function'){p.hidden=true;return;}
       a.setAttribute('aria-controls',p.id);a.setAttribute('aria-expanded','false');
       let timer=0,pinned=false;
@@ -799,7 +814,7 @@ img{filter:none}
       p.addEventListener('pointerenter',()=>clearTimeout(timer));p.addEventListener('pointerleave',later);
       a.addEventListener('click',e=>{
         if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-        if(p.matches(':popover-open')&&(pinned||e.detail>0&&matchMedia('(hover: hover) and (pointer: fine)').matches))return;
+        if(p.matches(':popover-open')&&pinned)return;
         e.preventDefault();pinned=true;open();if(e.detail===0)go.focus({preventScroll:true});
       });
       p.addEventListener('toggle',()=>{const shown=p.matches(':popover-open');a.setAttribute('aria-expanded',String(shown));if(!shown){pinned=false;clearTimeout(timer);}});
@@ -820,7 +835,6 @@ img{filter:none}
       document.getElementById('face-reality').setAttribute('aria-hidden', String(!isFlipped));
       document.getElementById('face-reality').toggleAttribute('inert', !isFlipped);
       document.getElementById('face-formal').toggleAttribute('inert', isFlipped);
-      if(!isFlipped)closeRealityJournal();
     }
     function toggleCardFace() { setCardFace(isFlipped ? 'formal' : 'reality'); }
 
