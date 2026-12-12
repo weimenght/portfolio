@@ -31,6 +31,13 @@ The author portrait establishes the profile format: a human figure in a purposef
 
 Use contextual character profiles only after the reader has encountered the learning situation. In the group study, reveal profiles only after the second choice; in the seat study, after resolution; in the dialogue study, after exploring both scenes. Do not make personality a reason for a simulated vote or system outcome. The private design registry may contain proposed Astra preferences; do not present them as public identities, assessments or confirmed membership without explicit approval. Preserve the author's existing interpretive portrait and source-backed caveat.
 
+
+## Contextual character voices — pilot
+
+Entries 004, 005 and 006 can reveal brief first-person, explicitly fictional responses after the existing reader interaction: after the second group choice, the resolved seat request, or the discovery goal selection. In the group study, conditional language imagines the selected approach; it does not imply that the voting artefact ran a real group discussion. Seat responses match the selected system's actual simulated outcome, without claiming any later event occurred. Discovery responses contrast the selected consent mode without asserting that fictional preferences are known, measured, or confirmed.
+
+Use registered square avatars and understated editorial typography; keep the contextual portraits optional and retain their existing caveats. Voices may express reservations and mixed experiences rather than endorse a design. Do not assign a character a fixed vote or system outcome because of personality. Use the existing five-language artefact dictionary; clear or update the voices when the study resets or changes. No new identity, cross-property canon, remote data, analytics or persistence. A pilot is not a mandate to add voices to every entry.
+
 ## Maintenance
 
 Preserve original entry dates, prose and multilingual data. Add all interface strings to the existing localisation dictionary; keep meaningful status announcements and keyboard controls. Verify source, deployment and the actual visitor experience separately.
