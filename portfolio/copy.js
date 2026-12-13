@@ -91,11 +91,11 @@ const copy = {
     "有意義的可能。"
   ],
   "intro": [
-    "I’m Wei Meng. I design and build experiences that help people learn, grow and connect. Sometimes it starts with two colleagues finding the words for a difficult conversation.",
-    "我是孟玮。我设计并搭建体验，让人们在其中学习、成长、彼此靠近。有时，一切始于两位同事终于找到开口的方式。",
-    "Soy Wei Meng. Diseño y construyo experiencias que ayudan a aprender, crecer y conectar. A veces todo empieza cuando dos colegas encuentran las palabras para una conversación difícil.",
-    "Soc Wei Meng. Dissenyo i construeixo experiències que ajuden a aprendre, créixer i connectar. De vegades tot comença quan dos companys troben les paraules per a una conversa difícil.",
-    "我是孟瑋。我設計並搭建體驗，讓人們在其中學習、成長、彼此靠近。有時，一切始於兩位同事終於找到開口的方式。"
+    "I’m Wei Meng. I design learning experiences that give people a reason to talk, from two colleagues practising a difficult conversation to a room solving a mystery together.",
+    "我是孟玮。我设计让人们有机会交谈的学习体验：有时是两位同事练习一场难开口的对话，有时是满屋子的人一起解开一个谜。",
+    "Soy Wei Meng. Diseño experiencias de aprendizaje que dan pie a conversar, desde dos colegas que ensayan una conversación difícil hasta un grupo que resuelve un misterio en equipo.",
+    "Soc en Wei Meng. Dissenyo experiències d’aprenentatge que conviden a parlar, des de dos companys que assagen una conversa difícil fins a un grup que resol un misteri entre tots.",
+    "我是孟瑋。我設計讓人們有機會交談的學習體驗：有時是兩位同事練習一場難以啟齒的對話，有時是一屋子的人一起解開一個謎。"
   ],
   "explore": [
     "Explore the work",
@@ -1015,11 +1015,11 @@ const copy = {
     "家庭相冊"
   ],
   "journalart": [
-    "Wei Meng studying a picture book, surrounded by sketches of a computer, a group of people and a pen.",
-    "插画中的孟玮正在翻阅绘本，身旁环绕着电脑、人群和画笔的图案。",
-    "Wei Meng hojea un libro ilustrado, rodeado de dibujos de un ordenador, un grupo de personas y un pincel.",
-    "Wei Meng fulleja un llibre il·lustrat, envoltat de dibuixos d’un ordinador, un grup de persones i un pinzell.",
-    "插畫中的孟瑋正在翻閱繪本，身旁環繞著電腦、人群和畫筆的圖案。"
+    "Wei Meng looks down at a picture book, resting his fingers on a page showing a tree.",
+    "孟玮低头看着绘本，手指轻轻搭在画着一棵树的书页上。",
+    "Wei Meng baja la mirada hacia un libro ilustrado. Sus dedos descansan sobre una página con un árbol.",
+    "Wei Meng mira un llibre il·lustrat. Té els dits damunt d’una pàgina on hi ha dibuixat un arbre.",
+    "孟瑋低頭看著繪本，手指輕輕搭在畫著一棵樹的書頁上。"
   ],
   "onboardingTitle": [
     "Learning to work together",
@@ -1118,5 +1118,26 @@ const copy = {
     "Lo que oímos sin verlo",
     "Allò que sentim sense veure-ho",
     "聽見看不見的事"
+  ],
+  "learningExample": [
+    "Two colleagues ask for the last seat on a course. Both see “Request received.” I use that moment to explore what the system knows, how each person feels and what a few words can change.",
+    "两位同事都想要课程的最后一个名额，屏幕上都只显示“申请已收到”。我从这句话出发，看系统知道什么、两个人各自怎么想，以及换一种说法会带来什么变化。",
+    "Dos colegas piden la última plaza de un curso. Ambos leen «Solicitud recibida». A partir de ese momento exploro qué sabe el sistema, cómo se siente cada persona y qué pueden cambiar unas pocas palabras.",
+    "Dues persones demanen l’última plaça d’un curs. Totes dues hi llegeixen «Sol·licitud rebuda». A partir d’aquí exploro què sap el sistema, com se sent cadascuna i què poden canviar unes quantes paraules.",
+    "兩位同事都想要課程的最後一個名額，畫面上都只顯示「申請已收到」。我從這句話出發，看系統知道什麼、兩個人各自怎麼想，以及換一種說法會帶來什麼變化。"
+  ],
+  "heroAccent": [
+    "Meaningful",
+    "有意义",
+    "que importan",
+    "que compten",
+    "有意義"
+  ],
+  "communityArt": [
+    "A seated member pulls out an empty chair for a newcomer carrying a notebook.",
+    "一位成员拉出身旁的空椅子，招呼拿着笔记本的新伙伴入座。",
+    "Una integrante del grupo acerca una silla vacía a un recién llegado que lleva un cuaderno.",
+    "Una membre del grup acosta una cadira buida a un nouvingut que porta una llibreta.",
+    "一位成員拉出身旁的空椅子，招呼拿著筆記本的新夥伴入座。"
   ]
 };

@@ -83,37 +83,39 @@ const projects = {
  ['participant','dpTitle','dpBody'],['facilitator','dfTitle','dfBody'],['projection','dsTitle','dsBody']]},
  nearby:{name:'Nearby — Coming Home',category:'ncat',short:'nshort',action:'openNight',art:'family.png',question:'nq',intro:'nintro',walk:'nwalk',guide:'nguide',notes:'ndecision',role:'nrole',open:'nopen',refs:['ls01','ls07','ls02'],steps:[
  ['chain','chainT','chainB','paper-chain.png'],['suitcase','suitT','suitB','suitcase-cat.png'],['chair','chairT','chairB','empty-chair.png']]},
- literacies:{category:'learning',short:'litshort',action:'experiment',art:'wei-reading-revised.webp',question:'lq',intro:'lintro',walk:'lwalk',guide:'lguide',notes:'ldecision',role:'lrole',open:'lopen',refs:['l0001','ls04','ls03'],steps:[
+ literacies:{category:'learning',short:'litshort',action:'experiment',art:'journal-picture-book.webp',question:'lq',intro:'lintro',walk:'lwalk',guide:'lguide',notes:'ldecision',role:'lrole',open:'lopen',refs:['l0001','ls04','ls03'],steps:[
  ['tech','ltTitle','ltBody'],['human','lhTitle','lhBody'],['creative','lcTitle','lcBody']]},
- community:{titleKey:'communityTitle',category:'acat',short:'ashort',action:'openProposal',question:'aq',intro:'aintro',walk:'awalk',refs:['ls03'],steps:[
+ community:{titleKey:'communityTitle',category:'acat',short:'ashort',action:'openProposal',art:'community-welcome.webp',question:'aq',intro:'aintro',walk:'awalk',refs:['ls03'],steps:[
  ['arrival','at1','ab1'],['community','at2','ab2'],['graduation','at3','ab3']]},
  drama:{name:'Corporate Survival Drama',category:'dramacat',short:'dramashort',action:'openDrama',art:'drama.webp',question:'drq',intro:'drintro',notes:'drdecision',refs:['ls02','ls03']}
 };
 function projectName(id) {return id==='literacies'?t('lit'):projects[id].titleKey?t(projects[id].titleKey):projects[id].name;}
 function tileArt(id) {
- if(id==='community')return peerPrint();
  if(id==='nearby')return '<div class="album-strip">'+['paper-chain','suitcase-cat','empty-chair'].map(file=>img(file+'.png')).join('')+'</div>';
  return img(projects[id].art);
 }
 function tile(id, cls=''){
  const p=projects[id], url=urlFor('case/'+id);
- return '<article class="tile '+cls+'"><div class="tile-art">'+tileArt(id)+'</div><div class="tile-copy"><p class="kicker">'+label(p.category)+'</p><h3><a href="'+url+'">'+esc(projectName(id))+' '+glyph('↗︎')+'</a></h3><p>'+label(p.short)+'</p></div></article>';
+ return '<article class="tile '+cls+'"><div class="tile-art">'+tileArt(id)+'</div><div class="tile-copy"><p class="kicker">'+label(p.category)+'</p><h3><a href="'+url+'">'+esc(projectName(id))+' '+glyph('→')+'</a></h3><p>'+label(p.short)+'</p></div></article>';
 }
 function hero(){
  const night=mode==='night';
- const words='<div class="hero-copy"><p class="kicker accent"><span class="rule"></span>'+label(night?'nightline':'role')+'</p><h1>'+label(night?'night1':'hero1')+' <em>'+label(night?'night2':'hero2')+'</em></h1><p class="lead">'+label(night?'nightintro':'intro')+'</p><div class="actions">'+link(night?urlFor('case/nearby'):'#selected',t(night?'openNight':'explore'),'primary',night?'→':'↓')+'</div></div>';
- const art='<figure class="plate '+(night?'album-plate':'')+'"><div class="print">'+img(night?'family.png':'studio.webp',t(night?'familyalt':'coveralt'),'',false)+'</div><figcaption><span class="plate-label">'+label(night?'album':'cover')+'</span><span class="hand">'+label(night?'nightcaption':'covercaption')+'</span></figcaption></figure>';
- return '<section class="hero wrap '+(night?'night-hero':'')+'">'+words+art+'</section>';
+ const secondLine = night?'<em>'+label('night2')+'</em>':label('hero2').replace(label('heroAccent'),'<em>'+label('heroAccent')+'</em>');
+ const heading = '<h1>'+label(night?'night1':'hero1')+' <span>'+secondLine+'</span></h1>';
+ const intro = '<p class="lead">'+label(night?'nightintro':'intro')+'</p>';
+ const action = night?'<div class="actions">'+link(urlFor('case/nearby'),t('openNight'),'primary','→')+'</div>':'';
+ const family = night?'<figure class="family-portrait">'+img('family.png',t('familyalt'),'',false)+'<figcaption>'+label('nightcaption')+'</figcaption></figure>':'';
+ return '<section class="wrap hero '+(night?'night-hero':'day-hero')+'"><div class="perspective-row"><p class="kicker">'+label(night?'nightline':'dayline')+'</p>'+modeSwitch()+'</div><div class="hero-spread"><div class="hero-copy">'+heading+intro+action+'</div>'+family+'</div></section>';
 }
 function selected(){
  const night=mode==='night';
- return '<section class="wrap selected" id="selected" tabindex="-1"><div class="section-bar"><div class="section-title"><p class="kicker accent">'+markIcon(mode)+label(mode)+' <span class="slash">/</span> '+label(mode+'line')+'</p><h2>'+label(night?'nightselected':'selected')+'</h2></div>'+modeSwitch()+'</div>'+
+ return '<section class="wrap selected" id="selected" tabindex="-1"><h2>'+label(night?'nightselected':'selected')+'</h2>'+
  (night?'<div class="night-story">'+tile('nearby','night-lead')+'<aside class="ritual"><div class="ritual-art">'+img('candles.webp')+img('jar.webp')+'</div><div><p class="kicker">'+label('ahcat')+'</p><h3>After Hours</h3><p>'+label('ahshort')+'</p>'+link('#collections',t('browse'),'textlink','↓')+'</div></aside></div>':
  '<div class="gallery">'+tile('onboarding','feature')+tile('community','community-tile')+'</div>'+tile('drama','strip'))+'</section>';
 }
 function shelf(){
  const night=mode==='night';
- return '<section class="shelf" id="collections" tabindex="-1"><div class="wrap"><p class="kicker accent">'+label('collections')+'</p><div class="shelf-head"><div><h2>'+(night?'After Hours':'FREE//BUILDER')+'</h2><p>'+label(night?'ahshort':'flead')+'</p></div>'+link(night?'https://www.after-hours.work/':'https://www.freebuilder.net/',t('visit'))+'</div><div class="tools"><label class="search">'+glyph('⌕')+'<input type="search" id="search" aria-label="'+label('search')+'" placeholder="'+label('search')+'" value="'+esc(term)+'"></label>'+
+ return '<section class="shelf" id="collections" tabindex="-1"><div class="wrap"><p class="kicker accent">'+label('collections')+'</p><div class="shelf-head"><div><h2>'+(night?'After Hours':'FREE//BUILDER')+'</h2><p>'+label(night?'ahshort':'flead')+'</p></div>'+link(night?'https://www.after-hours.work/':'https://www.freebuilder.net/',t('visit'))+'</div><div class="tools"><label class="search">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>'+'<input type="search" id="search" aria-label="'+label('search')+'" placeholder="'+label('search')+'" value="'+esc(term)+'"></label>'+
  (night?'':'<div class="filters" role="group" aria-label="'+label('collections')+'">'+['all','diag','pair','room','ai','play'].map(k=>'<button type="button" data-group="'+k+'" aria-pressed="'+(group===k)+'">'+label(k)+'</button>').join('')+'</div>')+'</div><p class="result-count" role="status" id="count"></p><div id="results"></div></div></section>';
 }
 function updateShelf(){
@@ -124,10 +126,10 @@ function updateShelf(){
  box.innerHTML=(list.length?'<ul class="result-grid">'+list.slice(0,expanded?Infinity:4).map(x=>'<li><a href="'+esc(x.url)+'"><strong>'+esc(x.name[idx])+'</strong>'+glyph(x.url.startsWith('#')?'→':'↗')+'<small>'+esc(x.description[idx])+'</small></a></li>').join('')+'</ul>':'<p>'+label('empty')+'</p>')+(list.length>4?'<button class="more" data-more aria-expanded="'+expanded+'">'+label(expanded?'less':'more')+' '+glyph(expanded?'−':'+')+'</button>':'');
 }
 function journalBlock(){
- return '<section id="learning" class="wrap journal-block" tabindex="-1"><figure>'+img('wei-reading-revised.webp',t('journalart'))+'</figure><div><p class="kicker accent">'+label('learning')+' / '+label('lit')+'</p><h2>'+label('principle1')+' <em>'+label('principle2')+'</em></h2><p>'+label('litshort')+'</p><div class="actions">'+link(urlFor('case/literacies'),t('experiment'),'textlink','→')+link(baseJournal,t('journal'))+'</div></div></section>';
+ return '<section id="learning" class="wrap journal-block" tabindex="-1"><figure>'+img('journal-picture-book.webp',t('journalart'))+'</figure><div><p class="kicker accent">'+label('learning')+'</p><h2>'+label('lit')+'</h2><p>'+label('learningExample')+'</p><div class="actions">'+link(urlFor('case/literacies'),t('experiment'),'textlink','→')+link(baseJournal,t('journal'))+'</div></div></section>';
 }
 function home(){
- return hero()+selected()+shelf()+journalBlock()+'<section class="closing"><div class="wrap"><div><h2>'+label('closeTitle')+'</h2><p>'+label('closeCopy')+'</p></div>'+link(storyURL,t('story'),'primary')+'</div></section>';
+ return hero()+selected()+shelf()+journalBlock()+'<section class="closing"><div class="wrap"><div><h2>'+label('closeTitle')+'</h2><p>'+label('closeCopy')+'</p></div>'+link(storyURL,t('story'),'textlink')+'</div></section>';
 }
 function artifact(id){
  if(id==='onboarding'){
@@ -141,11 +143,13 @@ function artifact(id){
 function reader(id){
  const p=projects[id],s=p.steps[step];
  return '<section class="interaction" aria-labelledby="walktitle"><p class="kicker accent">'+label(id==='nearby'?'album':p.category)+'</p><h2 id="walktitle">'+label(p.walk)+'</h2>'+(p.guide?'<p>'+label(p.guide)+'</p>':'')+
- '<div class="steps" role="group" aria-label="'+label(p.walk)+'">'+p.steps.map((s,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===step)+'">'+label(s[0])+'</button>').join('')+'</div><div class="study-panel"><div class="study-art">'+artifact(id)+'</div><div class="response" aria-live="polite" aria-atomic="true"><p class="kicker">'+label(s[0])+'</p><h3>'+label(s[1])+'</h3><p>'+label(s[2])+'</p></div></div></section>';
+ '<div class="steps" role="group" aria-label="'+label(p.walk)+'">'+p.steps.map((s,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===step)+'">'+label(s[0])+'</button>').join('')+'</div><div class="study-panel"><div class="study-art">'+artifact(id)+'</div><div class="response" aria-live="polite" aria-atomic="true"><h3>'+label(s[1])+'</h3><p>'+label(s[2])+'</p></div></div></section>';
 }
 function casePage(id){
- const p=projects[id],heroArt=id==='community'?peerPrint():img(p.art,id==='onboarding'?t('campusalt'):id==='nearby'?t('familyalt'):t(id==='drama'?'still':'journalart'),'',false);
- return '<article class="wrap case"><div class="case-back">'+link(urlFor('selected'),t('back'),'textlink','←')+'</div><header class="case-hero"><div><p class="kicker accent">'+label(p.category)+'</p><h1>'+esc(projectName(id))+'</h1><p class="case-tag">'+label(p.short)+'</p>'+'</div><figure>'+heroArt+'</figure></header><section class="question"><p class="kicker accent">'+label('question')+'</p><div><h2>'+label(p.question)+'</h2><p>'+label(p.intro)+'</p></div></section>'+
+ const p=projects[id];
+ const altKey={onboarding:'campusalt',nearby:'familyalt',literacies:'journalart',community:'communityArt',drama:'still'}[id];
+ const heroArt=img(p.art,t(altKey),id==='nearby'?'pixel':'',false);
+ return '<article class="wrap case"><div class="case-back">'+link(urlFor('selected'),t('back'),'textlink','←')+'</div><header class="case-hero" data-project="'+id+'"><div><p class="kicker accent">'+label(p.category)+'</p><h1>'+esc(projectName(id))+'</h1><p class="case-tag">'+label(p.short)+'</p>'+'</div><figure>'+heroArt+'</figure></header><section class="question"><p class="kicker accent">'+label('question')+'</p><div><h2>'+label(p.question)+'</h2><p>'+label(p.intro)+'</p></div></section>'+
  (p.steps?'<div id="reader">'+reader(id)+'</div>':'')+
  '<div class="notes">'+[['practice',p.notes],['contribution',p.role],['openq',p.open]].filter(x=>x[1]).map(([k,b])=>'<section><h2>'+label(k)+'</h2><p>'+label(b)+'</p></section>').join('')+'</div>'+
  (id==='drama'?'<div class="actions case-links">'+link('https://media.wei-meng.org/corporate-survival-drama-trailer.mp4',t('trailer'),'primary')+link('https://www.freebuilder.net/cases/',t('cases'))+'</div>':'')+
@@ -200,7 +204,7 @@ document.addEventListener('click',e=>{
  if(button.dataset.mode){
   const next=button.dataset.mode;if(next===mode)return;
   mode=next;group='all';term='';expanded=false;
-  history.pushState(null,'',urlFor('top'));render(false);window.scrollTo(0,0);root.focus({preventScroll:true});return;
+  history.pushState(null,'',urlFor('top'));render(false);window.scrollTo(0,0);document.querySelector('#md [aria-pressed=true]')?.focus({preventScroll:true});return;
  }
  if(button.dataset.group){group=button.dataset.group;expanded=false;document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b===button));updateShelf();}
  if(button.hasAttribute('data-more')){expanded=!expanded;updateShelf();if(expanded)document.querySelector('#results li:nth-child(5) a')?.focus();else document.querySelector('[data-more]')?.focus();}
@@ -210,7 +214,6 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',b===button));
   document.querySelector('.study-art').innerHTML=artifact(current);
   const response=document.querySelector('.response');
-  response.querySelector('.kicker').textContent=t(selected[0]);
   response.querySelector('h3').textContent=t(selected[1]);
   response.querySelector('p:last-child').textContent=t(selected[2]);
   drawPrints();
