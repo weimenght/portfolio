@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=ff3584ef8d"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="wm-ball-play" content="[data-i18n-html=contactTitle] .accent-word"><meta name="wm-ball-refuse" content="#drink-link"><meta name="wm-ball-flip" content="#identity-viewport, #wk-flip"><!-- the logo's dot plays on the closing word, tries the boba cup, is turned away, and falls (the kit, end of fbc.js) -->
+  <meta name="wm-ball-play" content="[data-i18n-html=contactTitle] .accent-word"><!-- The wordmark dot accompanies the reader, pauses at the invitation to conversation, and returns to the footer. No card nudges or cup rejection. -->
   <title id="page-title">WEI MENG — L&D Architect & Experience Designer</title>
   <meta name="description" content="Wei Meng designs learning experiences, builds interactive worlds and explores how technology can help people learn from and understand one another.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317171A'/%3E%3Cpolyline points='7.5,12 11.75,22 16,14.5 20.25,22 24.5,12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='8' r='1.7' fill='%23E2553F'/%3E%3C/svg%3E">
@@ -49,10 +49,8 @@
     .group:hover .logo-mark, .group:focus-visible .logo-mark { transform: rotate(-4deg); box-shadow: 0 6px 16px -6px rgba(23,23,26,.45); }
     .group:hover .logo-stroke, .group:focus-visible .logo-stroke { transform: scaleY(-1); }
     .group:hover .logo-dot, .group:focus-visible .logo-dot { transform: translateY(17.2px); }
-    .logo-mark { animation: logo-intro 1.4s .2s var(--ease) backwards; }
-    @keyframes logo-intro { 0% { transform: scale(.6) rotate(-20deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
 
-    /* Hero accent word with a hand-drawn squiggle that draws itself */
+    /* A quiet handwritten accent on the key word. */
     .accent-word {
       font-family: 'Instrument Serif', Georgia, serif;
       font-style: italic;
@@ -63,10 +61,8 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q 12 1 22 7 T 42 7 T 62 7 T 82 7 T 102 7 T 118 6' fill='none' stroke='%23E2553F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: left bottom;
-      background-size: 0% .3em;
-      animation: draw 1.1s .5s var(--ease) forwards;
+      background-size: 100% .32em;
     }
-    @keyframes draw { to { background-size: 100% .32em; } }
 
     /* Flip card — faces share one grid cell so height adapts to content */
     .flip-viewport { perspective: 1400px; }
@@ -92,23 +88,23 @@
       50% { transform: translate(-10px, 12px); }
     }
 
-    /* The drink: the little boba cup sips and fizzes; hover (or a first tap) pours a small card with the way in */
+    /* A quiet invitation: the cup comes to life only when approached. */
     .drink-wrap { position: relative; display: inline-flex; }
     .drink { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 9999px; border: 1px solid #E5E2DA; background:var(--white,#fff); transition: transform .2s ease, border-color .2s ease; }
     .drink:hover, .drink:focus-visible, .drink-wrap.open .drink { border-color: rgba(var(--ink-rgb,23,23,26),.4); transform: translateY(-2px); }
     .drink:active { transform: scale(.94); }
-    .drink svg { width: 22px; height: 26px; transform-origin: 50% 90%; animation: drinkClink 6s ease-in-out infinite; }
-    .drink:hover svg, .drink-wrap.open .drink svg { animation: wiggle .5s ease-in-out; }
-    .drink-fizz rect { animation: drinkFizz 1.8s ease-in infinite; }
-    .drink-fizz rect:nth-child(2) { animation-delay: .6s; } .drink-fizz rect:nth-child(3) { animation-delay: 1.2s; }
-    .drink-pearls rect { animation: drinkPearl 2.4s ease-in-out infinite; }
-    .drink-pearls rect:nth-child(2) { animation-delay: .5s; } .drink-pearls rect:nth-child(3) { animation-delay: 1s; }
+    .drink svg { width: 22px; height: 26px; transform-origin: 50% 90%; }
+    .drink-wrap:hover .drink svg, .drink-wrap:focus-within .drink svg, .drink-wrap.open .drink svg { animation: wiggle .65s ease-in-out both; }
+    .drink-fizz rect { opacity:0; }
+    .drink-wrap:is(:hover,:focus-within,.open) .drink-fizz rect { animation: drinkFizz .9s ease-out both; }
+    .drink-wrap:is(:hover,:focus-within,.open) .drink-fizz rect:nth-child(2) { animation-delay:.12s; } .drink-wrap:is(:hover,:focus-within,.open) .drink-fizz rect:nth-child(3) { animation-delay:.24s; }
+    .drink-wrap:is(:hover,:focus-within,.open) .drink-pearls rect { animation: drinkPearl .6s ease-in-out both; }
+    .drink-wrap:is(:hover,:focus-within,.open) .drink-pearls rect:nth-child(2) { animation-delay:.08s; } .drink-wrap:is(:hover,:focus-within,.open) .drink-pearls rect:nth-child(3) { animation-delay:.16s; }
     .drink-pop { position: absolute; bottom: calc(100% + 10px); left: 50%; z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 14px 10px; border-radius: 14px; background: #17171A; color: #fff; font: 700 11px/1.3 'Space Mono', ui-monospace, monospace; white-space: nowrap; text-decoration: none; box-shadow: 0 14px 30px -12px rgba(23,23,26,.6); opacity: 0; pointer-events: none; transform: translate(-50%, 6px) scale(.96); transform-origin: 50% 100%; transition: opacity .18s ease, transform .18s ease; }
     .drink-pop::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: #17171A; }
     .drink-pop b { color: #FBBF24; font-weight: 700; }
     .drink-wrap:hover .drink-pop, .drink-wrap:focus-within .drink-pop, .drink-wrap.open .drink-pop { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
     @media (max-width: 480px) { .drink-pop { left: auto; right: 0; transform: translate(0, 6px) scale(.96); transform-origin: 85% 100%; } .drink-pop::after { left: auto; right: 22px; } .drink-wrap:hover .drink-pop, .drink-wrap:focus-within .drink-pop, .drink-wrap.open .drink-pop { transform: none; } }
-    @keyframes drinkClink { 0%,86%,100% { transform: rotate(0); } 90% { transform: rotate(-10deg); } 95% { transform: rotate(7deg); } }
     @keyframes drinkFizz { 0% { transform: translateY(4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-5px); opacity: 0; } }
     @keyframes drinkPearl { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
     @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
@@ -206,7 +202,7 @@
 
     /* 01 the dossier: lifts a touch when you reach for it */
     .flip-viewport { transition: transform .5s var(--ease); }
-    .flip-viewport:hover { transform: translateY(-3px) rotate(-.4deg); }
+    @media (hover:hover) and (pointer:fine) { .flip-viewport:hover { transform: translateY(-2px); } }
     .flip-face { box-shadow: 0 1px 2px rgba(23,23,26,.04), 0 18px 40px -30px rgba(23,23,26,.35); }
 
     /* 02 how I work: small illustrations with restrained movement */
@@ -287,6 +283,15 @@
     .wk-moon { position:absolute; right:16px; top:12px; }
     .wk-bd { flex:1; height:var(--h); background:linear-gradient(180deg,#2B2637,#201C2B); border-radius:2px 2px 0 0; display:grid; grid-template-columns:repeat(var(--c),9px); gap:7px; justify-content:center; align-content:start; padding-top:10px; }
     .wk-bd b { width:9px; height:10px; border-radius:1px; background:#2F2940; } .wk-bd b.on { background:#F2B96A; box-shadow:0 0 6px rgba(242,163,58,.24); }
+    /* Night arrives when the reader turns the card. A few familiar windows light up, then stay still. */
+    @media (prefers-reduced-motion:no-preference) {
+      .wk-flip.flipped .wk-bd b.on { animation:wmWindowWelcome .36s var(--ease) both; animation-delay:calc(.32s + var(--arrival,0s)); }
+      .wk-bd:nth-of-type(2) { --arrival:.10s; }
+      .wk-bd:nth-of-type(3) { --arrival:.20s; }
+      .wk-bd:nth-of-type(4) { --arrival:.06s; }
+      .wk-bd:nth-of-type(5) { --arrival:.16s; }
+      @keyframes wmWindowWelcome { from { background:#2F2940; box-shadow:none; } to { background:#F2B96A; box-shadow:0 0 6px rgba(242,163,58,.24); } }
+    }
     @media (max-width:380px) { .wk-shelf i { gap:2px; max-width:60%; } .wk-shelf b { width:6px; height:6px; } .wk-sky { gap:6px; padding:0 8px; } .wk-bd { gap:5px; grid-template-columns:repeat(var(--c),8px); } .wk-bd b { width:8px; } }
     /* 04: the email goes coral too */
     #contact a[href^="mailto"]:hover { background:#E2553F !important; }
