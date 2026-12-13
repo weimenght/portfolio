@@ -218,20 +218,37 @@
     .wm-ic svg { width:28px; height:28px; display:block; overflow:visible; }
     .wm-ic * { transition: transform .5s var(--ease), opacity .4s; transform-box:fill-box; transform-origin:center; }
     @media (max-width:639px) { .wm-row .wm-tag { grid-column:2; } .wm-row .wm-body { grid-column:1 / -1; } }
-    /* Four quiet editorial symbols: listen, make, learn, leave room. */
+    /* Tiny stories, not decoration: each symbol acts out its principle once on approach. */
     .wm-ic { align-self:start; margin-top:1px; }
+    .ic-listen .listener { transform-origin:50% 85%; }
+    .ic-learn .sprout { transform-origin:50% 100%; }
     @media (hover:hover) and (pointer:fine) {
-      .wm-row:hover .ic-listen .echo-near { transform:translateX(.7px); }
-      .wm-row:hover .ic-listen .echo-far { transform:translateX(1px); opacity:.85; }
-      .wm-row:hover .ic-make .plane-top { transform:translateY(-1.5px); }
-      .wm-row:hover .ic-learn .leaf-a { transform:rotate(-6deg); }
-      .wm-row:hover .ic-learn .leaf-b { transform:rotate(6deg); }
-      .wm-row:hover .ic-room .person-left { transform:translateX(-.7px); }
-      .wm-row:hover .ic-room .person-right { transform:translateX(.7px); }
-      .wm-row:hover .ic-room .shared { opacity:1; }
+      .wm-row:hover .ic-listen .listener { animation:wmListen .85s ease-in-out both; }
+      .wm-row:hover .ic-listen .echo-near { animation:wmEcho .75s .06s ease-in-out both; }
+      .wm-row:hover .ic-listen .echo-far { animation:wmEcho .75s ease-in-out both; }
+      .wm-row:hover .ic-listen .heard { animation:wmHeard .8s .12s ease-out both; }
+      .wm-row:hover .ic-make .plane-top { animation:wmFold .9s ease-in-out both; }
+      .wm-row:hover .ic-make .plane-middle { animation:wmStack .8s .10s ease-in-out both; }
+      .wm-row:hover .ic-learn .sprout { animation:wmGrow .95s ease-in-out both; }
+      .wm-row:hover .ic-learn .leaf-a { animation:wmLeafA .8s .1s ease-in-out both; }
+      .wm-row:hover .ic-learn .leaf-b { animation:wmLeafB .8s .18s ease-in-out both; }
+      .wm-row:hover .ic-room .person-left { animation:wmRoomLeft .85s ease-in-out both; }
+      .wm-row:hover .ic-room .person-right { animation:wmRoomRight .85s ease-in-out both; }
+      .wm-row:hover .ic-room .small-spark { animation:wmSpark .85s .22s ease-out both; }
     }
+    @keyframes wmListen { 0%,100%{transform:none} 42%,65%{transform:rotate(8deg) translateX(.7px)} }
+    @keyframes wmEcho { 0%,100%{transform:none} 50%{transform:translateX(-1px) scale(.94)} }
+    @keyframes wmHeard { 0%,15%,100%{opacity:0;transform:none} 45%,68%{opacity:.8;transform:translateX(-.6px)} }
+    @keyframes wmFold { 0%,100%{transform:none} 38%{transform:translateY(-1.7px) rotate(-6deg)} 70%{transform:translateY(.5px) rotate(1.5deg)} }
+    @keyframes wmStack { 0%,100%{transform:none} 45%{transform:translateY(-.9px)} }
+    @keyframes wmGrow { 0%,100%{transform:none} 40%{transform:scaleY(1.09) rotate(-3deg)} 70%{transform:rotate(2deg)} }
+    @keyframes wmLeafA { 0%,100%{transform:none} 50%{transform:rotate(-9deg)} }
+    @keyframes wmLeafB { 0%,100%{transform:none} 50%{transform:rotate(9deg)} }
+    @keyframes wmRoomLeft { 0%,100%{transform:none} 40%,68%{transform:translateX(-.8px) rotate(-3deg)} }
+    @keyframes wmRoomRight { 0%,100%{transform:none} 40%,68%{transform:translateX(.8px) rotate(3deg)} }
+    @keyframes wmSpark { 0%,15%,100%{opacity:0;transform:scale(.6)} 50%,65%{opacity:.85;transform:scale(1)} }
     @media (prefers-reduced-motion:reduce) {
-      .wm-ic * { transition:none!important; transform:none!important; }
+      .wm-ic * { animation:none!important; transition:none!important; transform:none!important; }
     }
 
     /* 03 the portfolio card: the work itself, laid out like photos on a table, drifting under the edge */
@@ -780,10 +797,10 @@ img{filter:none}
 
     /* ---------- 02 What I do: four rows ---------- */
     const WM_ICONS = [
-      '<svg class="ic-listen" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="9" r="3.6"/><path d="M3.5 23v-2.2a6.5 6.5 0 0 1 13 0V23"/><path class="echo-near" d="M18 7.5a4.5 4.5 0 0 1 0 7"/><path class="echo-far" d="M21 4.5a8.5 8.5 0 0 1 0 13" opacity=".55"/></svg>',
-      '<svg class="ic-make" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path class="plane-top" d="M3.5 9 14 3.5 24.5 9 14 14.5Z" fill="currentColor" fill-opacity=".08"/><path d="m3.5 14 10.5 5.5L24.5 14" opacity=".75"/><path d="m3.5 19 10.5 5.5L24.5 19" opacity=".48"/></svg>',
-      '<svg class="ic-learn" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24.5v-9"/><path class="leaf-a" d="M14 19C7.5 19 6 14.5 6 12c4 0 7.5 2.2 8 7Z" fill="currentColor" fill-opacity=".08"/><path class="leaf-b" d="M14 15.5c0-4.7 3.5-7.5 7.5-8 0 4-2.5 7.8-7.5 8Z" fill="currentColor" fill-opacity=".12"/><path d="M4 11a10.5 10.5 0 0 1 17.5-5.8M21.5 2.8V5.7h-3" opacity=".7"/></svg>',
-      '<svg class="ic-room" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="person-left"><circle cx="6.5" cy="8" r="3"/><path d="M2.5 22v-3a4 4 0 0 1 8 0v3"/></g><g class="person-right"><circle cx="21.5" cy="8" r="3"/><path d="M17.5 22v-3a4 4 0 0 1 8 0v3"/></g><path class="shared" d="M11 12.5Q14 10.5 17 12.5" stroke-dasharray="1 2.4" opacity=".65"/></svg>'
+      '<svg class="ic-listen" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="listener"><circle cx="10" cy="9" r="3.6"/><path d="M3.5 23v-2.2a6.5 6.5 0 0 1 13 0V23"/></g><path class="echo-near" d="M18 7.5q4 3.5 0 7"/><path class="echo-far" d="M21 4.5q6.4 6.5 0 13" opacity=".55"/><circle class="heard" cx="15" cy="10.7" r="1" fill="currentColor" stroke="none" opacity="0"/></svg>',
+      '<svg class="ic-make" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="plane-top"><path d="M3.5 9 14 3.5 24.5 9 14 14.5Z" fill="currentColor" fill-opacity=".08"/><path class="paper-crease" d="m14 3.5 1.5 5.1 9 .4" stroke-width=".95" opacity=".5"/></g><path class="plane-middle" d="m3.5 14 10.5 5.5L24.5 14" opacity=".75"/><path class="plane-base" d="m3.5 19 10.5 5.5L24.5 19" opacity=".48"/></svg>',
+      '<svg class="ic-learn" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="sprout"><path d="M13.5 24.5q1-4.8.5-9"/><path class="leaf-a" d="M14 19C7.5 19 6 14.5 6 12c4 0 7.5 2.2 8 7Z" fill="currentColor" fill-opacity=".08"/><path class="leaf-b" d="M14 15.5c0-4.7 3.5-7.5 7.5-8 .2 4-2.5 7.8-7.5 8Z" fill="currentColor" fill-opacity=".12"/></g><path class="learning-arc" d="M4 11a10.5 10.5 0 0 1 17.5-5.8M21.5 2.8V5.7h-3" opacity=".7"/></svg>',
+      '<svg class="ic-room" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="person-left"><circle cx="6.5" cy="8" r="3"/><path d="M2.5 22v-3a4 4 0 0 1 8 0v3"/></g><g class="person-right"><circle cx="21.5" cy="8" r="3"/><path d="M17.5 22v-3a4 4 0 0 1 8 0v3"/></g><path class="shared" d="M11 12.5Q14 10.5 17 12.5" stroke-dasharray="1 2.4" opacity=".65"/><path class="small-spark" d="M14 14.5v4m-2-2h4" stroke-width="1.2" opacity="0"/></svg>'
     ];
     function renderSlide() {
       const box = document.getElementById('whatido'); if (!box) return; box.innerHTML = '';
