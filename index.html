@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8"><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=ff3584ef8d"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="wm-ball-play" content="[data-i18n-html=contactTitle] .accent-word"><meta name="wm-ball-refuse" content="#drink-link"><meta name="wm-ball-flip" content="#identity-viewport, #wk-flip"><!-- the logo's dot plays on the closing word, tries the boba cup, is turned away, and falls (the kit, end of fbc.js) -->
+  <meta name="wm-ball-play" content="[data-i18n-html=contactTitle] .accent-word"><meta name="wm-ball-flip" content="#identity-viewport"><!-- The dot hints at the identity card once per browser, then continues its journey. The portfolio and cup are left alone. -->
   <title id="page-title">WEI MENG — L&D Architect & Experience Designer</title>
-  <meta name="description" content="Wei Meng designs playful, hands-on learning for the human skills AI can't replace — listening, empathy, trust — built to end in real conversations between colleagues.">
+  <meta name="description" content="Wei Meng designs learning experiences, builds interactive worlds and explores how technology can help people learn from and understand one another.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317171A'/%3E%3Cpolyline points='7.5,12 11.75,22 16,14.5 20.25,22 24.5,12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='8' r='1.7' fill='%23E2553F'/%3E%3C/svg%3E">
 
   <!-- Fonts -->
@@ -49,10 +49,8 @@
     .group:hover .logo-mark, .group:focus-visible .logo-mark { transform: rotate(-4deg); box-shadow: 0 6px 16px -6px rgba(23,23,26,.45); }
     .group:hover .logo-stroke, .group:focus-visible .logo-stroke { transform: scaleY(-1); }
     .group:hover .logo-dot, .group:focus-visible .logo-dot { transform: translateY(17.2px); }
-    .logo-mark { animation: logo-intro 1.4s .2s var(--ease) backwards; }
-    @keyframes logo-intro { 0% { transform: scale(.6) rotate(-20deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
 
-    /* Hero accent word with a hand-drawn squiggle that draws itself */
+    /* A quiet handwritten accent on the key word. */
     .accent-word {
       font-family: 'Instrument Serif', Georgia, serif;
       font-style: italic;
@@ -63,10 +61,8 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q 12 1 22 7 T 42 7 T 62 7 T 82 7 T 102 7 T 118 6' fill='none' stroke='%23E2553F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: left bottom;
-      background-size: 0% .3em;
-      animation: draw 1.1s .5s var(--ease) forwards;
+      background-size: 100% .32em;
     }
-    @keyframes draw { to { background-size: 100% .32em; } }
 
     /* Flip card — faces share one grid cell so height adapts to content */
     .flip-viewport { perspective: 1400px; }
@@ -92,23 +88,23 @@
       50% { transform: translate(-10px, 12px); }
     }
 
-    /* The drink: the little boba cup sips and fizzes; hover (or a first tap) pours a small card with the way in */
+    /* A quiet invitation: the cup comes to life only when approached. */
     .drink-wrap { position: relative; display: inline-flex; }
     .drink { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 9999px; border: 1px solid #E5E2DA; background:var(--white,#fff); transition: transform .2s ease, border-color .2s ease; }
     .drink:hover, .drink:focus-visible, .drink-wrap.open .drink { border-color: rgba(var(--ink-rgb,23,23,26),.4); transform: translateY(-2px); }
     .drink:active { transform: scale(.94); }
-    .drink svg { width: 22px; height: 26px; transform-origin: 50% 90%; animation: drinkClink 6s ease-in-out infinite; }
-    .drink:hover svg, .drink-wrap.open .drink svg { animation: wiggle .5s ease-in-out; }
-    .drink-fizz rect { animation: drinkFizz 1.8s ease-in infinite; }
-    .drink-fizz rect:nth-child(2) { animation-delay: .6s; } .drink-fizz rect:nth-child(3) { animation-delay: 1.2s; }
-    .drink-pearls rect { animation: drinkPearl 2.4s ease-in-out infinite; }
-    .drink-pearls rect:nth-child(2) { animation-delay: .5s; } .drink-pearls rect:nth-child(3) { animation-delay: 1s; }
+    .drink svg { width: 22px; height: 26px; transform-origin: 50% 90%; }
+    .drink-wrap:hover .drink svg, .drink-wrap:focus-within .drink svg, .drink-wrap.open .drink svg { animation: wiggle .65s ease-in-out both; }
+    .drink-fizz rect { opacity:0; }
+    .drink-wrap:is(:hover,:focus-within,.open) .drink-fizz rect { animation: drinkFizz .9s ease-out both; }
+    .drink-wrap:is(:hover,:focus-within,.open) .drink-fizz rect:nth-child(2) { animation-delay:.12s; } .drink-wrap:is(:hover,:focus-within,.open) .drink-fizz rect:nth-child(3) { animation-delay:.24s; }
+    .drink-wrap:is(:hover,:focus-within,.open) .drink-pearls rect { animation: drinkPearl .6s ease-in-out both; }
+    .drink-wrap:is(:hover,:focus-within,.open) .drink-pearls rect:nth-child(2) { animation-delay:.08s; } .drink-wrap:is(:hover,:focus-within,.open) .drink-pearls rect:nth-child(3) { animation-delay:.16s; }
     .drink-pop { position: absolute; bottom: calc(100% + 10px); left: 50%; z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 14px 10px; border-radius: 14px; background: #17171A; color: #fff; font: 700 11px/1.3 'Space Mono', ui-monospace, monospace; white-space: nowrap; text-decoration: none; box-shadow: 0 14px 30px -12px rgba(23,23,26,.6); opacity: 0; pointer-events: none; transform: translate(-50%, 6px) scale(.96); transform-origin: 50% 100%; transition: opacity .18s ease, transform .18s ease; }
     .drink-pop::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: #17171A; }
     .drink-pop b { color: #FBBF24; font-weight: 700; }
     .drink-wrap:hover .drink-pop, .drink-wrap:focus-within .drink-pop, .drink-wrap.open .drink-pop { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
     @media (max-width: 480px) { .drink-pop { left: auto; right: 0; transform: translate(0, 6px) scale(.96); transform-origin: 85% 100%; } .drink-pop::after { left: auto; right: 22px; } .drink-wrap:hover .drink-pop, .drink-wrap:focus-within .drink-pop, .drink-wrap.open .drink-pop { transform: none; } }
-    @keyframes drinkClink { 0%,86%,100% { transform: rotate(0); } 90% { transform: rotate(-10deg); } 95% { transform: rotate(7deg); } }
     @keyframes drinkFizz { 0% { transform: translateY(4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-5px); opacity: 0; } }
     @keyframes drinkPearl { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
     @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
@@ -206,10 +202,23 @@
 
     /* 01 the dossier: lifts a touch when you reach for it */
     .flip-viewport { transition: transform .5s var(--ease); }
-    .flip-viewport:hover { transform: translateY(-3px) rotate(-.4deg); }
+    /* Cards read as objects rather than full-width paragraphs. */
+    #identity-viewport, #wk-flip { width:100%; max-width:100%; margin-inline:auto; }
+    @media (min-width:768px) { #identity-viewport, #wk-flip { width:84%; max-width:620px; } }
+    .flip-inner { grid-template-columns:minmax(0,1fr); }
+    .flip-face { min-width:0; }
+    #identity-viewport h2, .wk-ph { overflow-wrap:anywhere; text-wrap:balance; }
+    #identity-viewport .space-y-3 > .flex { gap:12px; flex-wrap:wrap; }
+    #identity-viewport .space-y-3 > .flex > span:last-child { white-space:nowrap; }
+    #hero h1, #contact h2 { overflow-wrap:anywhere; text-wrap:balance; }
+    @media (max-width:480px) { #hero h1, #contact h2 { font-size:clamp(1.85rem,8vw,2.35rem); } .accent-word { white-space:normal; } }
+    @media (pointer:coarse) { #identity-viewport .space-y-3 > .flex > span:last-child { padding:5px 0; } }
+    /* A small lift and tilt suggests a physical card that can be turned over. */
+    @media (hover:hover) and (pointer:fine) { .flip-viewport:hover { transform: translateY(-3px) rotate(-.4deg); } }
+    @media (prefers-reduced-motion:reduce) { .flip-viewport:hover, .flip-hint-icon { transform:none; } .flip-inner { transition:none!important; } .wm-wave, .drink svg, .drink-fizz rect, .drink-pearls rect { animation:none!important; } }
     .flip-face { box-shadow: 0 1px 2px rgba(23,23,26,.04), 0 18px 40px -30px rgba(23,23,26,.35); }
 
-    /* 02 what I do: a small coral drawing per row that moves when you reach it */
+    /* 02 how I work: small illustrations with restrained movement */
     .wm-row { grid-template-columns: 34px 1fr; }
     @media (min-width:640px) { .wm-row { grid-template-columns: 38px 150px 1fr; } }
     .wm-row { transition: background .25s; }
@@ -218,14 +227,52 @@
     .wm-ic svg { width:28px; height:28px; display:block; overflow:visible; }
     .wm-ic * { transition: transform .5s var(--ease), opacity .4s; transform-box:fill-box; transform-origin:center; }
     @media (max-width:639px) { .wm-row .wm-tag { grid-column:2; } .wm-row .wm-body { grid-column:1 / -1; } }
-    /* listening: the sound arcs ripple */
-    .wm-row:hover .ic-ear .w1 { transform:scale(1.08); } .wm-row:hover .ic-ear .w2 { transform:scale(1.18); } .wm-row:hover .ic-ear .w3 { transform:scale(1.28); opacity:.5; }
-    /* two bubbles lean in */
-    .wm-row:hover .ic-talk .ba { transform:translate(2px,0) rotate(-6deg); } .wm-row:hover .ic-talk .bb { transform:translate(-2px,0) rotate(6deg); }
-    /* the die rolls */
-    .wm-row:hover .ic-die .cube { transform:rotate(90deg); }
-    /* the baton passes */
-    .wm-row:hover .ic-pass .arrow { transform:translateX(5px); } .wm-row:hover .ic-pass .p2 { transform:scale(1.25); }
+    /* Tiny stories, not decoration: each symbol acts out its principle once on approach. */
+    .wm-ic { align-self:start; margin-top:1px; }
+    .ic-listen .listener { transform-origin:50% 85%; }
+    .ic-learn .sprout { transform-origin:50% 100%; }
+    @media (hover:hover) and (pointer:fine) {
+      .wm-row:hover .ic-listen .listener { animation:wmListen .85s ease-in-out both; }
+      .wm-row:hover .ic-listen .echo-near { animation:wmEcho .75s .06s ease-in-out both; }
+      .wm-row:hover .ic-listen .echo-far { animation:wmEcho .75s ease-in-out both; }
+      .wm-row:hover .ic-listen .heard { animation:wmHeard .8s .12s ease-out both; }
+      .wm-row:hover .ic-make .plane-top { animation:wmFold .9s ease-in-out both; }
+      .wm-row:hover .ic-make .plane-middle { animation:wmStack .8s .10s ease-in-out both; }
+      .wm-row:hover .ic-learn .sprout { animation:wmGrow .95s ease-in-out both; }
+      .wm-row:hover .ic-learn .leaf-a { animation:wmLeafA .8s .1s ease-in-out both; }
+      .wm-row:hover .ic-learn .leaf-b { animation:wmLeafB .8s .18s ease-in-out both; }
+      .wm-row:hover .ic-room .person-left { animation:wmRoomLeft .85s ease-in-out both; }
+      .wm-row:hover .ic-room .person-right { animation:wmRoomRight .85s ease-in-out both; }
+      .wm-row:hover .ic-room .small-spark { animation:wmSpark .85s .22s ease-out both; }
+    }
+    @media (hover:none), (pointer:coarse) {
+      .wm-row.wm-touched .ic-listen .listener { animation:wmListen .85s ease-in-out both; }
+      .wm-row.wm-touched .ic-listen .echo-near { animation:wmEcho .75s .06s ease-in-out both; }
+      .wm-row.wm-touched .ic-listen .echo-far { animation:wmEcho .75s ease-in-out both; }
+      .wm-row.wm-touched .ic-listen .heard { animation:wmHeard .8s .12s ease-out both; }
+      .wm-row.wm-touched .ic-make .plane-top { animation:wmFold .9s ease-in-out both; }
+      .wm-row.wm-touched .ic-make .plane-middle { animation:wmStack .8s .10s ease-in-out both; }
+      .wm-row.wm-touched .ic-learn .sprout { animation:wmGrow .95s ease-in-out both; }
+      .wm-row.wm-touched .ic-learn .leaf-a { animation:wmLeafA .8s .1s ease-in-out both; }
+      .wm-row.wm-touched .ic-learn .leaf-b { animation:wmLeafB .8s .18s ease-in-out both; }
+      .wm-row.wm-touched .ic-room .person-left { animation:wmRoomLeft .85s ease-in-out both; }
+      .wm-row.wm-touched .ic-room .person-right { animation:wmRoomRight .85s ease-in-out both; }
+      .wm-row.wm-touched .ic-room .small-spark { animation:wmSpark .85s .22s ease-out both; }
+    }
+    @keyframes wmListen { 0%,100%{transform:none} 42%,65%{transform:rotate(8deg) translateX(.7px)} }
+    @keyframes wmEcho { 0%,100%{transform:none} 50%{transform:translateX(-1px) scale(.94)} }
+    @keyframes wmHeard { 0%,15%,100%{opacity:0;transform:none} 45%,68%{opacity:.8;transform:translateX(-.6px)} }
+    @keyframes wmFold { 0%,100%{transform:none} 38%{transform:translateY(-1.7px) rotate(-6deg)} 70%{transform:translateY(.5px) rotate(1.5deg)} }
+    @keyframes wmStack { 0%,100%{transform:none} 45%{transform:translateY(-.9px)} }
+    @keyframes wmGrow { 0%,100%{transform:none} 40%{transform:scaleY(1.09) rotate(-3deg)} 70%{transform:rotate(2deg)} }
+    @keyframes wmLeafA { 0%,100%{transform:none} 50%{transform:rotate(-9deg)} }
+    @keyframes wmLeafB { 0%,100%{transform:none} 50%{transform:rotate(9deg)} }
+    @keyframes wmRoomLeft { 0%,100%{transform:none} 40%,68%{transform:translateX(-.8px) rotate(-3deg)} }
+    @keyframes wmRoomRight { 0%,100%{transform:none} 40%,68%{transform:translateX(.8px) rotate(3deg)} }
+    @keyframes wmSpark { 0%,15%,100%{opacity:0;transform:scale(.6)} 50%,65%{opacity:.85;transform:scale(1)} }
+    @media (prefers-reduced-motion:reduce) {
+      .wm-ic * { animation:none!important; transition:none!important; transform:none!important; }
+    }
 
     /* 03 the portfolio card: the work itself, laid out like photos on a table, drifting under the edge */
     .work-card { padding-bottom:1.5rem !important; }
@@ -242,9 +289,15 @@
     /* 03 the portfolio card (Nov 12): one card, two faces; tap flips day to night, like the hero card */
     .wk-p { display:flex; flex-direction:column; gap:10px; padding:22px 22px 18px; border-radius:6px; }
     .wk-top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .wk-ph { flex:1 1 220px; min-width:0; }
+    .wk-sw { flex:none; max-width:100%; }
+    @media (max-width:480px) { .wk-ph { flex-basis:100%; } }
     .wk-ph { font-family:var(--wm-serif, Georgia, serif); font-size:clamp(1.4rem,3vw,1.9rem); font-weight:500; line-height:1.15; }
     a.wk-ph { color:inherit; text-decoration:none; } a.wk-ph:hover, a.wk-ph:focus-visible { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; }
-    .wk-sw { display:inline-flex; gap:2px; padding:3px; border-radius:999px; border:1px solid currentColor; opacity:.9; }
+    .wk-sw { display:inline-flex; gap:2px; padding:3px; border-radius:999px; border:1px solid currentColor; opacity:.9; background:none; color:inherit; cursor:pointer; }
+    .wk-sw:hover, .wk-sw:focus-visible { opacity:1; }
+    @media (pointer:coarse) { .wk-sw { min-height:44px; align-items:center; } }
+    .wk-sw .on { transition:background .2s ease; }
     .wk-sw b { display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 11px; border-radius:999px; font:600 11px/1 var(--wm-sans, 'Space Mono', monospace); letter-spacing:.08em; text-transform:uppercase; opacity:.55; }
     .wk-sw b.on { opacity:1; }
     .wk-go { align-self:flex-start; margin-top:auto; padding:10px 0 2px; font:600 13.5px/1 var(--wm-sans, 'Space Mono', monospace); letter-spacing:.02em; color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1.5px; }
@@ -253,16 +306,27 @@
     .wk-day .wk-go { text-decoration-color:var(--accent,#A4442B); } .wk-day .wk-go:hover { color:var(--accent,#A4442B); }
     .wk-shelf { list-style:none; margin:4px 0 0; padding:0; display:grid; gap:0; }
     .wk-shelf li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--line,#DED4C4); font-size:14px; line-height:1.3; color:rgba(var(--ink-rgb,36,31,27),.82); }
-    .wk-shelf i { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:3px; flex:none; max-width:55%; }
-    .wk-shelf b { width:8px; height:8px; border-radius:1.5px; background:var(--ink,#241F1B); opacity:.85; }
+    .wk-shelf li > span { min-width:0; overflow-wrap:anywhere; }
+    .wk-shelf i { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:3px; flex:none; max-width:42%; }
+    .wk-shelf b { width:8px; height:8px; border-radius:1.5px; background:var(--accent,#A4442B); opacity:.65; }
     .wk-night { background:#15121D; color:#F4ECDD; border:1px solid #2A2540; border-top:2px solid #F2A33A; }
     .wk-night .wk-sw { border-color:#2A2540; } .wk-night .wk-sw b.on { background:#F2A33A; color:#15121D; }
     .wk-night .wk-go { text-decoration-color:#F2A33A; } .wk-night .wk-go:hover { color:#F2A33A; }
-    .wk-sky { position:relative; flex:1; min-height:150px; display:flex; align-items:flex-end; gap:10px; margin-top:4px; padding:0 12px; border-bottom:4px solid #0E0B14; border-radius:4px; background:linear-gradient(#1D1830,#15121D); }
+    .wk-sky { position:relative; flex:1; min-height:150px; display:flex; align-items:flex-end; gap:10px; margin-top:4px; padding:0 12px; border-bottom:4px solid #0E0B14; border-radius:4px; background:radial-gradient(circle at 79% 18%,rgba(244,236,221,.07),transparent 35%),linear-gradient(#211D30,#15121D); isolation:isolate; overflow:hidden; }
+    .wk-sky::before { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 12% 17%,rgba(244,236,221,.55) .7px,transparent 1.2px),radial-gradient(circle at 36% 9%,rgba(244,236,221,.4) .6px,transparent 1.1px),radial-gradient(circle at 54% 21%,rgba(244,236,221,.4) .6px,transparent 1.1px); z-index:-1; }
     .wk-moon { position:absolute; right:16px; top:12px; }
-    .wk-bd { flex:1; height:var(--h); background:#221D2E; display:grid; grid-template-columns:repeat(var(--c),9px); gap:7px; justify-content:center; align-content:start; padding-top:10px; }
-    .wk-bd b { width:9px; height:10px; border-radius:1px; background:#2F2940; } .wk-bd b.on { background:#F2A33A; box-shadow:0 0 8px rgba(242,163,58,.45); }
-    @media (max-width:380px) { .wk-shelf i { gap:2px; max-width:60%; } .wk-shelf b { width:6px; height:6px; } .wk-sky { gap:6px; padding:0 8px; } .wk-bd { gap:5px; grid-template-columns:repeat(var(--c),8px); } .wk-bd b { width:8px; } }
+    .wk-bd { flex:1; min-width:0; height:var(--h); background:linear-gradient(180deg,#2B2637,#201C2B); border-radius:2px 2px 0 0; display:grid; grid-template-columns:repeat(var(--c),9px); gap:7px; justify-content:center; align-content:start; padding-top:10px; }
+    .wk-bd b { width:9px; height:10px; border-radius:1px; background:#2F2940; } .wk-bd b.on { background:#F2B96A; box-shadow:0 0 6px rgba(242,163,58,.24); }
+    /* Night arrives when the reader turns the card. A few familiar windows light up, then stay still. */
+    @media (prefers-reduced-motion:no-preference) {
+      .wk-flip.flipped .wk-bd b.on { animation:wmWindowWelcome .36s var(--ease) both; animation-delay:calc(.32s + var(--arrival,0s)); }
+      .wk-bd:nth-of-type(2) { --arrival:.10s; }
+      .wk-bd:nth-of-type(3) { --arrival:.20s; }
+      .wk-bd:nth-of-type(4) { --arrival:.06s; }
+      .wk-bd:nth-of-type(5) { --arrival:.16s; }
+      @keyframes wmWindowWelcome { from { background:#2F2940; box-shadow:none; } to { background:#F2B96A; box-shadow:0 0 6px rgba(242,163,58,.24); } }
+    }
+    @media (max-width:380px) { .wk-shelf i { gap:2px; max-width:38%; } .wk-shelf b { width:6px; height:6px; } .wk-sky { gap:5px; padding:0 6px; } .wk-bd { gap:3px; grid-template-columns:repeat(var(--c),6px); } .wk-bd b { width:6px; } }
     /* 04: the email goes coral too */
     #contact a[href^="mailto"]:hover { background:#E2553F !important; }
 
@@ -324,7 +388,7 @@ img{filter:none}
       <div class="flex items-center gap-2 sm:gap-5">
         <nav class="flex items-center gap-5 text-[13px] font-medium text-muted">
           <a href="#identity" class="hover:text-ink transition-colors hidden md:inline" data-i18n="navWho">Who I Am</a>
-          <a href="#methodology" class="hover:text-ink transition-colors hidden md:inline" data-i18n="navWhat">What I Do</a>
+          <a href="#methodology" class="hover:text-ink transition-colors hidden md:inline" data-i18n="navWhat">How I Work</a>
           <a href="#work" class="hover:text-ink transition-colors hidden sm:inline" data-i18n="navWork">Portfolio</a>
           <!--<a href="/portfolio/#nearby" class="hover:text-ink transition-colors hidden md:inline" data-i18n="navArcade">Nearby</a>-->
         </nav>
@@ -355,7 +419,7 @@ img{filter:none}
       </h1>
 
       <p class="reveal text-base sm:text-lg text-ink/75 leading-relaxed max-w-2xl" data-i18n="heroDesc">
-        I'm interested in how we learn, how we relate to one another, and how a thoughtful experience can change the way we see and do things. Most of it becomes workplace learning: hands-on practice in listening, empathy and trust that ends in a real conversation.
+        I design learning experiences, build interactive worlds and explore how technology can help people learn from and understand one another.
       </p>
 
       <dl class="reveal wm-facts border-t border-line">
@@ -391,7 +455,7 @@ img{filter:none}
               </div>
               <h2 class="font-syne text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="formalTitle">Strategic Learning Experience Architect</h2>
               <p class="text-sm sm:text-base text-ink/70 leading-relaxed max-w-2xl" data-i18n="formalDesc">
-                8+ years designing capability frameworks and learning architectures for fast-moving tech teams — grounded in adult learning science and evidence-based evaluation, and focused on the human skills that matter more as AI takes on the routine.
+                Over eight years in enterprise learning and development, designing learning experiences and capability frameworks grounded in adult learning science and evidence-based evaluation. I work where learning, design and technology meet.
               </p>
             </div>
             <div class="flex flex-wrap gap-2 text-[11px] font-mono text-muted">
@@ -427,7 +491,7 @@ img{filter:none}
     <!-- 02 WHAT I DO -->
     <section id="methodology" class="reveal scroll-mt-24 space-y-5">
       <div class="flex items-center justify-between border-b border-line pb-3">
-        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-muted sec-lab" data-i18n="methodologyLabel">02 / What I Do</span>
+        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-muted sec-lab" data-i18n="methodologyLabel">02 / How I Work</span>
       </div>
       <ol id="whatido" class="wm-list bg-white rounded-3xl border border-line overflow-hidden"></ol>
     </section>
@@ -435,26 +499,21 @@ img{filter:none}
     <!-- 03 PORTFOLIO -->
     <section id="work" class="reveal scroll-mt-24 space-y-5">
       <div class="flex items-center justify-between border-b border-line pb-3">
-        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-muted sec-lab" data-i18n="workLabel">03 / Portfolio</span>
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-700">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span data-i18n="workLive">Live demos</span>
-        </span>
+        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-muted sec-lab" data-i18n="workLabel">03 / What I Make</span>
       </div>
 
       <!-- the portfolio card (Nov 12, the owner: the three sites' current shape): by day the toolbox (a tile per tool, a shelf per capability), after hours the lit windows (one per app); one card that flips between the two, like the hero's (the owner: merge them, show don't tell) -->
-      <div id="wk-flip" class="flip-viewport wk-flip cursor-pointer select-none" role="button" tabindex="0" aria-label="Day / Night" onclick="wkFlip()"
-           onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();wkFlip();}">
+      <div id="wk-flip" class="flip-viewport wk-flip cursor-pointer select-none" onclick="wkFlip()">
         <div class="flip-inner">
           <div id="wk-day" class="flip-face wk-p wk-day">
-            <span class="wk-top"><a class="wk-ph" href="https://www.wei-meng.org/portfolio/#day" onclick="event.stopPropagation()" data-i18n="wkDayH">The toolbox.</a><span class="wk-sw" aria-hidden="true"><b class="on"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></svg><span data-i18n="wkSwDay">Day</span></b><b class=""><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span data-i18n="wkSwNight">Night</span></b></span></span>
+            <span class="wk-top"><a class="wk-ph" href="https://www.wei-meng.org/portfolio/#day" onclick="event.stopPropagation()" data-i18n="wkDayH">How we work and learn.</a><button type="button" class="wk-sw" aria-label="Switch to night" onclick="event.stopPropagation();wkFlip(true)"><b class="on"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></svg><span data-i18n="wkSwDay">Day</span></b><b class=""><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span data-i18n="wkSwNight">Night</span></b></button></span>
             <ul class="wk-shelf"><li><span data-i18n="wkC1">Needs analysis</span><i aria-hidden="true"><b></b><b></b><b></b></i></li><li><span data-i18n="wkC2">Conversation practice</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></li><li><span data-i18n="wkC3">Facilitation</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></li><li><span data-i18n="wkC4">AI-assisted practice</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></li><li><span data-i18n="wkC5">Games, simulations and story-led media</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></li></ul>
-            <a class="wk-go" href="https://www.wei-meng.org/portfolio/#day" onclick="event.stopPropagation()"><span data-i18n="wkDayGo">Open the toolbox</span> →</a>
+            <a class="wk-go" href="https://www.wei-meng.org/portfolio/#day" onclick="event.stopPropagation()"><span data-i18n="wkDayGo">Explore by day</span> →</a>
           </div>
           <div id="wk-night" class="flip-face flip-back wk-p wk-night" aria-hidden="true" inert>
-            <span class="wk-top"><a class="wk-ph" href="https://www.wei-meng.org/portfolio/#night" onclick="event.stopPropagation()" data-i18n="wkNightH">The lit windows.</a><span class="wk-sw" aria-hidden="true"><b class=""><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></svg><span data-i18n="wkSwDay">Day</span></b><b class="on"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span data-i18n="wkSwNight">Night</span></b></span></span>
+            <span class="wk-top"><a class="wk-ph" href="https://www.wei-meng.org/portfolio/#night" onclick="event.stopPropagation()" data-i18n="wkNightH">How we live and relate.</a><button type="button" class="wk-sw" aria-label="Switch to day" onclick="event.stopPropagation();wkFlip(true)"><b class=""><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></svg><span data-i18n="wkSwDay">Day</span></b><b class="on"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span data-i18n="wkSwNight">Night</span></b></button></span>
             <span class="wk-sky" aria-hidden="true"><svg class="wk-moon" viewBox="0 0 24 24" width="22" height="22"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#F4ECDD"/></svg><span class="wk-bd" style="--h:52%;--c:3"><b></b><b></b><b></b><b></b><b></b><b class="on"></b></span><span class="wk-bd" style="--h:80%;--c:2"><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b></span><span class="wk-bd" style="--h:40%;--c:3"><b class="on"></b><b></b><b class="on"></b></span><span class="wk-bd" style="--h:94%;--c:2"><b></b><b class="on"></b><b class="on"></b><b></b></span><span class="wk-bd" style="--h:62%;--c:3"><b class="on"></b><b></b><b class="on"></b></span></span>
-            <a class="wk-go" href="https://www.wei-meng.org/portfolio/#night" onclick="event.stopPropagation()"><span data-i18n="wkNightGo">See the lit windows</span> →</a>
+            <a class="wk-go" href="https://www.wei-meng.org/portfolio/#night" onclick="event.stopPropagation()"><span data-i18n="wkNightGo">Explore after hours</span> →</a>
           </div>
         </div>
       </div>
@@ -464,9 +523,9 @@ img{filter:none}
     <!-- 04 CONTACT -->
     <section id="contact" class="reveal scroll-mt-24">
       <div class="text-center py-6 sm:py-10 space-y-6">
-        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-muted sec-lab" data-i18n="contactLabel">04 / Say Hello</span>
+        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-muted sec-lab" data-i18n="contactLabel">04 / Let's Talk</span>
         <h2 class="font-syne text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] max-w-2xl mx-auto" data-i18n-html="contactTitle">
-          Let's build learning people <span class="accent-word">share</span>.
+          Good things begin with a <span class="accent-word">conversation</span>.
         </h2>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 pt-2">
@@ -513,10 +572,10 @@ img{filter:none}
       en: {
         pageTitle: "WEI MENG — L&D Architect & Experience Designer",
         roleSubtitle: "L&D Architect · Experience Designer",
-        navWho: "Who I Am", navWhat: "What I Do", navWork: "Portfolio", navContact: "Contact",
+        navWho: "Who I Am", navWhat: "How I Work", navWork: "Portfolio", navContact: "Contact",
         heroKicker: "Hello, I'm Wei",
         heroTitle: 'I design for what happens <br class="hidden sm:inline"><span class="accent-word">between</span> people.',
-        heroDesc: "I'm interested in how we learn, how we relate to one another, and how a thoughtful experience can change the way we see and do things. Most of it becomes workplace learning: hands-on practice in listening, empathy and trust that ends in a real conversation.",
+        heroDesc: "I design learning experiences, build interactive worlds and explore how technology can help people learn from and understand one another.",
         fExpK: "Experience", fExp: "8+ years in enterprise tech L&D", fRoleK: "Roles", fLangK: "Languages",
         stat2Val: "3 hats", stat2Label: "Facilitator · Trainer · Coach",
         stat3Val: "3 languages",
@@ -526,31 +585,31 @@ img{filter:none}
         flipHint: "tap to flip", flipBack: "flip back",
         formalLabel: "The Formal Dossier",
         formalTitle: "Strategic Learning Experience Architect",
-        formalDesc: "8+ years designing capability frameworks and learning architectures for fast-moving tech teams — grounded in adult learning science and evidence-based evaluation, and focused on the human skills that matter more as AI takes on the routine.",
+        formalDesc: "Over eight years in enterprise learning and development, designing learning experiences and capability frameworks grounded in adult learning science and evidence-based evaluation. I work where learning, design and technology meet.",
         realityLabel: "Unvarnished Reality",
         realityTitle: "Professional Conversation Starter",
         realityDesc: "I'm allergic to stock photos of models laughing in glass conference rooms. Adults never lose their appetite for learning — they lose patience with training that feels like paperwork. And the best teacher in the room is usually the colleague sitting next to you. My job is to give them a good reason to come together, something worth talking about, and enough room to learn from one another.",
         realityFooter: "People are the point.",
         rootsText: "I grew up in a small town in northern China and was the first in my family to go to university. I spent those years reading Wang Xiaobo, A Cheng, Calvino and García Márquez instead of engineering. I followed love to Beijing and stayed more than ten years.",
         rootsLink: "The longer story →",
-        methodologyLabel: "02 / What I Do",
+        methodologyLabel: "02 / How I Work",
         protocols: [
-          { tag: "01 · Diagnose", title: "Listening before building",
-            desc: "When leadership asks for a “communication workshop,” the real need is often psychological safety or clearer roles. I listen to the people involved and find the actual friction before drafting a single slide." },
-          { tag: "02 · Human skills", title: "Practice that ends in a real conversation",
-            desc: "Listening, empathy, repair, perspective-taking. Short, playful setups pair colleagues up — AI personas are only the warm-up — then the phone goes down and the real conversation starts." },
-          { tag: "03 · Play & story", title: "Games and dramas made to share",
-            desc: "Workplace dramas people watch together, games that turn a method into the rules of a world. Fun lowers the stakes so people dare to practise — and every round ends with something to try with a colleague." },
-          { tag: "04 · Pass it on", title: "Everyone teaches, everyone learns",
-            desc: "Learning sticks when it's shared. Every programme ends with people teaching what they learned to someone else — no leaderboards, no trainees, only partners." }
+          { tag: "01 · Listen", title: "Begin with people.",
+            desc: "A request for training is not always a learning problem. I listen before building, looking for what people actually need." },
+          { tag: "02 · Make", title: "Make ideas tangible.",
+            desc: "Turn abstract ideas into experiences people can enter, explore and respond to — through practice, play and story." },
+          { tag: "03 · Learn", title: "Learn through making.",
+            desc: "Building is also a way of learning. Every project invites me to observe, question and reconsider what I think I know." },
+          { tag: "04 · Connect", title: "Leave room for people.",
+            desc: "Technology can prepare the ground. The meaningful part is what people discover, share and learn from one another." }
         ],
-        workLabel: "03 / Portfolio", workLive: "Live demos", workStudio: "The portfolio · day and night",
+        workLabel: "03 / What I Make", workStudio: "The portfolio · day and night",
         workTitle: "Learning that ends in conversation",
-        wkSwDay: "Day", wkSwNight: "Night", wkTitle: "Small experiences. Meaningful possibilities.", workDesc: "One method, two shifts. By day it builds tools for teams; after hours, small apps for the people in your life. Every one of them ends between two people.", wkDayK: "By day", wkDayH: "The toolbox.", wkDayD: "Thirty-three tools in five capabilities. Each one opens to try.", wkC1: "Needs analysis", wkC2: "Conversation practice", wkC3: "Facilitation", wkC4: "AI-assisted practice", wkC5: "Games, simulations and story-led media", wkDayGo: "Open the toolbox", wkNightK: "After hours", wkNightH: "The lit windows.", wkNightD: "Twenty-seven small apps made after work, each ending off the screen, next to someone.", wkNightGo: "See the lit windows", wkFoot1: "How the tools get used, case by case", wkFoot2: "Why I make the night ones",
+        wkSwDay: "Day", wkSwNight: "Night", wkTitle: "Small experiences. Meaningful possibilities.", workDesc: "One method, two shifts. By day it builds tools for teams; after hours, small apps for the people in your life. Every one of them ends between two people.", wkDayK: "By day", wkDayH: "How we work and learn.", wkDayD: "Thirty-three tools in five capabilities. Each one opens to try.", wkC1: "Needs analysis", wkC2: "Conversation practice", wkC3: "Facilitation", wkC4: "AI-assisted practice", wkC5: "Games, simulations and story-led media", wkDayGo: "Explore by day", wkNightK: "After hours", wkNightH: "How we live and relate.", wkNightD: "Twenty-seven small apps made after work, each ending off the screen, next to someone.", wkNightGo: "Explore after hours", wkFoot1: "How the tools get used, case by case", wkFoot2: "Why I make the night ones",
         workBtn: "See the work",
-        contactLabel: "04 / Say Hello",
+        contactLabel: "04 / Let's Talk",
         navArcade: "Nearby", arcadeLabel: "04 / Nearby", nbAfter: "after hours", nbWalk: "Walk in →", nbGo: "Walk into Nearby", nbAll: "Every place in town", nbTitle: "A town for <em>your people</em>.", nbP1: "Nearby is a small pixel town. Wander alone or bring a friend. Leave something you made for the neighbours, borrow a real book, or climb together with someone far away.", nbP2: "It's the same belief as my work, after hours: people are the point, and a screen should bring us closer. Doing nothing counts.",
-        contactTitle: 'Let\'s build learning people <span class="accent-word">share</span>.',
+        contactTitle: "Good things begin with a <span class=\"accent-word\">conversation</span>.",
         contactCopy: "Copy email", copiedText: "✓ Copied",
         drinkTooltip: "a drink?", drinkGo: "Next Door →",
         footerMade: "Made with AI &"
@@ -558,10 +617,10 @@ img{filter:none}
       zh: {
         pageTitle: "孟玮 — 学习体验架构师",
         roleSubtitle: "学习体验架构师 · 体验设计师",
-        navWho: "关于我", navWhat: "我做什么", navWork: "作品", navContact: "联系",
+        navWho: "关于我", navWhat: "我如何工作", navWork: "作品", navContact: "联系",
         heroKicker: "你好，我是孟玮",
         heroTitle: '我为人与人<span class="accent-word">之间</span><br class="hidden sm:inline">发生的事而设计。',
-        heroDesc: "我关心我们如何学习、如何彼此相处，以及一段用心的体验如何改变我们看事和做事的方式。它们大多变成职场学习：倾听、共情、信任的上手练习，以一场真实的对话收尾。",
+        heroDesc: "我设计学习体验，构建互动世界，探索科技如何帮助人们彼此学习、相互理解。",
         fExpK: "经验", fExp: "8 年以上企业科技 L&D", fRoleK: "角色", fLangK: "语言",
         stat2Val: "三重身份", stat2Label: "引导师 · 培训师 · 教练",
         stat3Val: "三种语言",
@@ -571,31 +630,31 @@ img{filter:none}
         flipHint: "点击翻面", flipBack: "翻回去",
         formalLabel: "正式履历",
         formalTitle: "战略级学习体验架构师",
-        formalDesc: "八年以上为高速发展的科技团队搭建能力模型与学习架构，扎根于成人学习理论与循证评估，并专注于在 AI 接手日常工作后愈发重要的人的能力。",
+        formalDesc: "八年以上企业学习与发展经验，以成人学习科学和循证评估为基础，设计学习体验与能力框架。我的工作处于学习、设计与科技的交汇处。",
         realityLabel: "真实底色",
         realityTitle: "职业“话题发起人”",
         realityDesc: "我对“玻璃会议室里职业假笑”的图库照片严重过敏。成年人从未失去学习的胃口——他们只是受够了像填表一样的培训。而房间里最好的老师，往往就是坐在你旁边的同事。我的工作，就是给他们一个相聚的理由、一个值得交流的话题，以及足够的空间，让他们彼此学习。",
         realityFooter: "人才是目的。",
         rootsText: "我在中国北方的一个小镇长大，是家里第一个上大学的人。那几年我没在工程上用心，总是在读书：王小波、阿城、卡尔维诺、马尔克斯。我跟着爱情去了北京，一待就是十多年。",
         rootsLink: "更长的故事 →",
-        methodologyLabel: "02 / 我做什么",
+        methodologyLabel: "02 / 我如何工作",
         protocols: [
-          { tag: "01 · 根因诊断", title: "先倾听，再动手",
-            desc: "管理层说要一场“沟通技巧培训”，真正缺的往往是心理安全感或清晰的角色。动手写第一页 PPT 之前，我先听当事人怎么说，找到真正的摩擦点。" },
-          { tag: "02 · 人的能力", title: "以真实对话收尾的练习",
-            desc: "倾听、共情、修复、换位思考。简短有趣的引导把同事两两配对——AI 角色只是热身——然后放下手机，真正的对话开始。" },
-          { tag: "03 · 游戏与故事", title: "为分享而做的游戏和短剧",
-            desc: "大家一起看的职场短剧，把方法变成世界规则的游戏。乐趣降低了风险，人们才敢去练——每一轮都以一件和同事一起尝试的小事收尾。" },
-          { tag: "04 · 传下去", title: "人人都教，人人都学",
-            desc: "学习在分享中扎根。每个项目都以“把学到的教给另一个人”收尾——没有排行榜，没有学员，只有伙伴。" }
+          { tag: "01 · 倾听", title: "从人出发。",
+            desc: "培训需求并不总是学习问题。我先倾听，再动手，寻找人们真正需要的东西。" },
+          { tag: "02 · 创造", title: "让想法变得可感。",
+            desc: "通过练习、游戏与故事，把抽象的想法变成可以走入、探索并回应的体验。" },
+          { tag: "03 · 学习", title: "在创造中学习。",
+            desc: "创造本身也是一种学习。每个项目都让我观察、提问，并重新审视自己以为已经理解的事。" },
+          { tag: "04 · 联结", title: "为人留出空间。",
+            desc: "科技可以为学习创造条件。真正有意义的是人们共同发现、分享以及彼此学习的过程。" }
         ],
-        workLabel: "03 / 作品", workLive: "已上线演示", workStudio: "作品集 · 白天和夜里",
+        workLabel: "03 / 我的创作", workStudio: "作品集 · 白天和夜里",
         workTitle: "以对话收尾的学习",
-        wkSwDay: "白天", wkSwNight: "夜晚", wkTitle: "小小的体验，大大的可能。", workDesc: "一个方法，两个班次。白天为团队做工具；下班以后，为你生活里的人做小应用。每一个都在两个人之间收尾。", wkDayK: "白天", wkDayH: "工具箱。", wkDayD: "五种能力，三十三个工具。每一个都能打开试试。", wkC1: "需求诊断", wkC2: "对话练习", wkC3: "引导", wkC4: "AI 辅助练习", wkC5: "游戏、模拟与故事化内容", wkDayGo: "打开工具箱", wkNightK: "下班以后", wkNightH: "亮着的窗。", wkNightD: "下班以后做的二十七个小应用，每一个都在屏幕之外、某个人身边收尾。", wkNightGo: "看看亮着的窗", wkFoot1: "这些工具怎么被用上，一个案例一个案例", wkFoot2: "我为什么做夜里这些",
+        wkSwDay: "白天", wkSwNight: "夜晚", wkTitle: "小小的体验，大大的可能。", workDesc: "一个方法，两个班次。白天为团队做工具；下班以后，为你生活里的人做小应用。每一个都在两个人之间收尾。", wkDayK: "白天", wkDayH: "我们如何工作与学习。", wkDayD: "五种能力，三十三个工具。每一个都能打开试试。", wkC1: "需求诊断", wkC2: "对话练习", wkC3: "引导", wkC4: "AI 辅助练习", wkC5: "游戏、模拟与故事化内容", wkDayGo: "探索白天的作品", wkNightK: "下班以后", wkNightH: "我们如何生活与相处。", wkNightD: "下班以后做的二十七个小应用，每一个都在屏幕之外、某个人身边收尾。", wkNightGo: "探索下班后的作品", wkFoot1: "这些工具怎么被用上，一个案例一个案例", wkFoot2: "我为什么做夜里这些",
         workBtn: "看看作品",
-        contactLabel: "04 / 打个招呼",
+        contactLabel: "04 / 聊聊吧",
         navArcade: "近邻", arcadeLabel: "04 / 近邻", nbAfter: "下班以后", nbWalk: "走进去 →", nbGo: "走进近邻", nbAll: "镇上的每个地方", nbTitle: "一座为<em>身边人</em>而建的小镇。", nbP1: "近邻是一座像素小镇。一个人逛，或者带上朋友。给街坊留下你做的东西，借一本真的书，或者和远方的人一起攀岩。", nbP2: "这和我的工作是同一个信念，只是在下班以后：人才是目的，屏幕应该让我们更近。什么都不做也算数。",
-        contactTitle: '一起做让人<span class="accent-word">愿意分享</span>的学习。',
+        contactTitle: "美好的事，始于一场<span class=\"accent-word\">对话</span>。",
         contactCopy: "复制邮箱", copiedText: "✓ 已复制",
         drinkTooltip: "来一杯？", drinkGo: "隔壁 →",
         footerMade: "由 AI 与"
@@ -603,10 +662,10 @@ img{filter:none}
       es: {
         pageTitle: "WEI MENG — Arquitecto de Aprendizaje y Diseñador de Experiencias",
         roleSubtitle: "Arquitecto de L&D · Diseñador de Experiencias",
-        navWho: "Quién soy", navWhat: "Qué hago", navWork: "Portafolio", navContact: "Contacto",
+        navWho: "Quién soy", navWhat: "Cómo trabajo", navWork: "Portafolio", navContact: "Contacto",
         heroKicker: "Hola, soy Wei",
         heroTitle: 'Diseño para lo que ocurre <br class="hidden sm:inline"><span class="accent-word">entre</span> personas.',
-        heroDesc: "Me interesa cómo aprendemos, cómo nos relacionamos y cómo una experiencia bien pensada puede cambiar nuestra forma de ver y de hacer. Casi siempre se convierte en aprendizaje en el trabajo: práctica real de escucha, empatía y confianza que termina en una conversación de verdad.",
+        heroDesc: "Diseño experiencias de aprendizaje, construyo mundos interactivos y exploro cómo la tecnología puede ayudarnos a aprender unos de otros y a comprendernos mejor.",
         fExpK: "Experiencia", fExp: "Más de 8 años de L&D en tecnología", fRoleK: "Roles", fLangK: "Idiomas",
         stat2Val: "3 sombreros", stat2Label: "Facilitador · Formador · Coach",
         stat3Val: "3 idiomas",
@@ -616,41 +675,41 @@ img{filter:none}
         flipHint: "toca para girar", flipBack: "volver",
         formalLabel: "El dossier formal",
         formalTitle: "Arquitecto Estratégico de Experiencias de Aprendizaje",
-        formalDesc: "Más de 8 años diseñando marcos de competencias y arquitecturas de aprendizaje para equipos tecnológicos de ritmo rápido, con base en la ciencia del aprendizaje adulto y la evaluación basada en evidencia, y centrado en las habilidades humanas que más importan ahora que la IA asume lo rutinario.",
+        formalDesc: "Más de ocho años en aprendizaje y desarrollo empresarial, diseñando experiencias y marcos de competencias basados en la ciencia del aprendizaje adulto y la evaluación basada en evidencia. Trabajo donde se encuentran el aprendizaje, el diseño y la tecnología.",
         realityLabel: "La realidad sin filtro",
         realityTitle: "Iniciador Profesional de Conversaciones",
         realityDesc: "Soy alérgico a las fotos de archivo de modelos riendo en salas de cristal. Los adultos nunca pierden las ganas de aprender: pierden la paciencia con la formación que parece papeleo. Y el mejor profesor de la sala suele ser el colega de al lado. Mi trabajo es darles una buena razón para reunirse, algo de lo que valga la pena hablar y suficiente espacio para aprender unos de otros.",
         realityFooter: "Las personas son lo importante.",
         rootsText: "Crecí en un pueblo pequeño del norte de China y fui el primero de mi familia en ir a la universidad. Pasé esos años leyendo a Wang Xiaobo, A Cheng, Calvino y García Márquez en lugar de ingeniería. Seguí al amor hasta Pekín y me quedé más de diez años.",
         rootsLink: "La historia completa →",
-        methodologyLabel: "02 / Qué hago",
+        methodologyLabel: "02 / Cómo trabajo",
         protocols: [
-          { tag: "01 · Diagnóstico", title: "Escuchar antes de construir",
-            desc: "Cuando la dirección pide un “taller de comunicación”, a menudo lo que falta es seguridad psicológica o roles claros. Escucho a las personas implicadas y encuentro la fricción real antes de diseñar una sola diapositiva." },
-          { tag: "02 · Habilidades humanas", title: "Práctica que termina en una conversación real",
-            desc: "Escuchar, empatizar, reparar, ponerse en el lugar del otro. Dinámicas breves y lúdicas emparejan a colegas —los personajes de IA son solo el calentamiento— y luego el móvil se guarda y empieza la conversación real." },
-          { tag: "03 · Juego e historia", title: "Juegos y dramas para compartir",
-            desc: "Dramas laborales para ver en grupo y juegos que convierten un método en las reglas de un mundo. La diversión baja el riesgo para que la gente se atreva a practicar, y cada ronda termina con algo que probar con un colega." },
-          { tag: "04 · Transmitir", title: "Todos enseñan, todos aprenden",
-            desc: "El aprendizaje arraiga cuando se comparte. Cada programa termina con las personas enseñando lo aprendido a otra persona: sin rankings, sin alumnos, solo compañeros." }
+          { tag: "01 · Escuchar", title: "Empezar por las personas.",
+            desc: "Una petición de formación no siempre responde a un problema de aprendizaje. Escucho antes de construir, buscando lo que las personas realmente necesitan." },
+          { tag: "02 · Crear", title: "Dar forma a las ideas.",
+            desc: "Transformar ideas abstractas en experiencias que podamos vivir, explorar y a las que podamos responder, mediante la práctica, el juego y las historias." },
+          { tag: "03 · Aprender", title: "Aprender creando.",
+            desc: "Construir también es una forma de aprender. Cada proyecto me invita a observar, cuestionar y reconsiderar lo que creo saber." },
+          { tag: "04 · Conectar", title: "Dejar espacio para las personas.",
+            desc: "La tecnología puede preparar el terreno. Lo importante es lo que descubrimos, compartimos y aprendemos unos de otros." }
         ],
-        workLabel: "03 / Portafolio", workLive: "Demos en vivo", workStudio: "El portafolio · de día y de noche",
+        workLabel: "03 / Lo que creo", workStudio: "El portafolio · de día y de noche",
         workTitle: "Aprendizaje que termina en conversación",
-        wkSwDay: "Día", wkSwNight: "Noche", wkTitle: "Pequeñas experiencias. Posibilidades con sentido.", workDesc: "Un método, dos turnos. De día construye herramientas para equipos; fuera de horario, pequeñas apps para la gente de tu vida. Todas terminan entre dos personas.", wkDayK: "De día", wkDayH: "La caja de herramientas.", wkDayD: "Treinta y tres herramientas en cinco capacidades. Cada una se abre para probarla.", wkC1: "Análisis de necesidades", wkC2: "Práctica de conversación", wkC3: "Facilitación", wkC4: "Práctica con IA", wkC5: "Juegos, simulaciones y medios narrativos", wkDayGo: "Abrir la caja de herramientas", wkNightK: "Fuera de horario", wkNightH: "Las ventanas encendidas.", wkNightD: "Veintisiete pequeñas apps hechas fuera de horario; cada una termina fuera de la pantalla, junto a alguien.", wkNightGo: "Ver las ventanas encendidas", wkFoot1: "Cómo se usan las herramientas, caso por caso", wkFoot2: "Por qué hago las de la noche",
+        wkSwDay: "Día", wkSwNight: "Noche", wkTitle: "Pequeñas experiencias. Posibilidades con sentido.", workDesc: "Un método, dos turnos. De día construye herramientas para equipos; fuera de horario, pequeñas apps para la gente de tu vida. Todas terminan entre dos personas.", wkDayK: "De día", wkDayH: "Cómo trabajamos y aprendemos.", wkDayD: "Treinta y tres herramientas en cinco capacidades. Cada una se abre para probarla.", wkC1: "Análisis de necesidades", wkC2: "Práctica de conversación", wkC3: "Facilitación", wkC4: "Práctica con IA", wkC5: "Juegos, simulaciones y medios narrativos", wkDayGo: "Explorar de día", wkNightK: "Fuera de horario", wkNightH: "Cómo vivimos y nos relacionamos.", wkNightD: "Veintisiete pequeñas apps hechas fuera de horario; cada una termina fuera de la pantalla, junto a alguien.", wkNightGo: "Explorar fuera de horario", wkFoot1: "Cómo se usan las herramientas, caso por caso", wkFoot2: "Por qué hago las de la noche",
         workBtn: "Ver el trabajo",
-        contactLabel: "04 / Saludemos",
+        contactLabel: "04 / Hablemos",
         navArcade: "Cerca", arcadeLabel: "04 / Cerca", nbAfter: "fuera de horario", nbWalk: "Entra →", nbGo: "Entrar en Cerca", nbAll: "Todos los sitios del pueblo", nbTitle: "Un pueblo para <em>tu gente</em>.", nbP1: "Cerca es un pueblito pixelado. Pasea solo o con un amigo. Deja a los vecinos algo hecho por ti, toma prestado un libro de verdad, o escala con alguien lejos.", nbP2: "Es la misma idea que mi trabajo, fuera de horario: las personas son lo importante, y una pantalla debería acercarnos. No hacer nada también cuenta.",
-        contactTitle: 'Creemos aprendizajes que la gente <span class="accent-word">comparta</span>.',
+        contactTitle: "Las cosas buenas empiezan con una <span class=\"accent-word\">conversación</span>.",
         contactCopy: "Copiar email", copiedText: "✓ Copiado",
         drinkTooltip: "¿un trago?", drinkGo: "Al Lado →",
         footerMade: "Hecho con IA y"
       }, "zh-Hant": {
         pageTitle: "孟瑋 — 學習體驗架構師",
         roleSubtitle: "學習體驗架構師 · 體驗設計師",
-        navWho: "關於我", navWhat: "我做什麼", navWork: "作品", navContact: "聯絡",
+        navWho: "關於我", navWhat: "我如何工作", navWork: "作品", navContact: "聯絡",
         heroKicker: "你好，我是孟瑋",
         heroTitle: "我為人與人<span class=\"accent-word\">之間</span><br class=\"hidden sm:inline\">發生的事而設計。",
-        heroDesc: "我關心我們如何學習、如何彼此相處，以及一段用心的體驗如何改變我們看事和做事的方式。它們大多變成職場學習：傾聽、共情、信任的上手練習，以一場真實的對話收尾。",
+        heroDesc: "我設計學習體驗，建構互動世界，探索科技如何幫助人們彼此學習、相互理解。",
         fExpK: "經驗", fExp: "8 年以上企業科技 L&D", fRoleK: "角色", fLangK: "語言",
         stat2Val: "三重身份", stat2Label: "引導師 · 培訓師 · 教練",
         stat3Val: "三種語言",
@@ -660,41 +719,41 @@ img{filter:none}
         flipHint: "點選翻面", flipBack: "翻回去",
         formalLabel: "正式履歷",
         formalTitle: "戰略級學習體驗架構師",
-        formalDesc: "八年以上為高速發展的科技團隊搭建能力模型與學習架構，紮根於成人學習理論與循證評估，並專注於在 AI 接手日常工作後愈發重要的人的能力。",
+        formalDesc: "八年以上企業學習與發展經驗，以成人學習科學和循證評估為基礎，設計學習體驗與能力框架。我的工作處於學習、設計與科技的交會處。",
         realityLabel: "真實底色",
         realityTitle: "職業“話題發起人”",
         realityDesc: "我對“玻璃會議室裡職業假笑”的相簿照片嚴重過敏。成年人從未失去學習的胃口——他們只是受夠了像填表一樣的培訓。而房間裡最好的老師，往往就是坐在你旁邊的同事。我的工作，就是給他們一個相聚的理由、一個值得交流的話題，以及足夠的空間，讓他們彼此學習。",
         realityFooter: "人才是目的。",
         rootsText: "我在中國北方的一個小鎮長大，是家裡第一個上大學的人。那幾年我沒在工程上用心，總是在讀書：王小波、阿城、卡爾維諾、馬爾克斯。我跟著愛情去了北京，一待就是十多年。",
         rootsLink: "更長的故事 →",
-        methodologyLabel: "02 / 我做什麼",
+        methodologyLabel: "02 / 我如何工作",
         protocols: [
-          { tag: "01 · 根因診斷", title: "先傾聽，再動手",
-            desc: "管理層說要一場“溝通技巧培訓”，真正缺的往往是心理安全感或清晰的角色。動手寫第一頁 PPT 之前，我先聽當事人怎麼說，找到真正的摩擦點。" },
-          { tag: "02 · 人的能力", title: "以真實對話收尾的練習",
-            desc: "傾聽、共情、修復、換位思考。簡短有趣的引導把同事兩兩配對——AI 角色只是熱身——然後放下手機，真正的對話開始。" },
-          { tag: "03 · 遊戲與故事", title: "為分享而做的遊戲和短劇",
-            desc: "大家一起看的職場短劇，把方法變成世界規則的遊戲。樂趣降低了風險，人們才敢去練——每一輪都以一件和同事一起嘗試的小事收尾。" },
-          { tag: "04 · 傳下去", title: "人人都教，人人都學",
-            desc: "學習在分享中紮根。每個專案都以“把學到的教給另一個人”收尾——沒有排行榜，沒有學員，只有夥伴。" }
+          { tag: "01 · 傾聽", title: "從人出發。",
+            desc: "培訓需求並不總是學習問題。我先傾聽，再動手，尋找人們真正需要的東西。" },
+          { tag: "02 · 創造", title: "讓想法變得可感。",
+            desc: "透過練習、遊戲與故事，把抽象的想法變成可以走入、探索並回應的體驗。" },
+          { tag: "03 · 學習", title: "在創造中學習。",
+            desc: "創造本身也是一種學習。每個專案都讓我觀察、提問，並重新審視自己以為已經理解的事。" },
+          { tag: "04 · 連結", title: "為人留出空間。",
+            desc: "科技可以為學習創造條件。真正有意義的是人們共同發現、分享以及彼此學習的過程。" }
         ],
-        workLabel: "03 / 作品", workLive: "已上線演示", workStudio: "作品集 · 白天和夜裡",
+        workLabel: "03 / 我的創作", workStudio: "作品集 · 白天和夜裡",
         workTitle: "以對話收尾的學習",
-        wkSwDay: "白天", wkSwNight: "夜晚", wkTitle: "小小的體驗，大大的可能。", workDesc: "一個方法，兩個班次。白天為團隊做工具；下班以後，為你生活裡的人做小應用。每一個都在兩個人之間收尾。", wkDayK: "白天", wkDayH: "工具箱。", wkDayD: "五種能力，三十三個工具。每一個都能開啟試試。", wkC1: "需求診斷", wkC2: "對話練習", wkC3: "引導", wkC4: "AI 輔助練習", wkC5: "遊戲、模擬與故事化內容", wkDayGo: "開啟工具箱", wkNightK: "下班以後", wkNightH: "亮著的窗。", wkNightD: "下班以後做的二十七個小應用，每一個都在螢幕之外、某個人身邊收尾。", wkNightGo: "看看亮著的窗", wkFoot1: "這些工具怎麼被用上，一個案例一個案例", wkFoot2: "我為什麼做夜裡這些",
+        wkSwDay: "白天", wkSwNight: "夜晚", wkTitle: "小小的體驗，大大的可能。", workDesc: "一個方法，兩個班次。白天為團隊做工具；下班以後，為你生活裡的人做小應用。每一個都在兩個人之間收尾。", wkDayK: "白天", wkDayH: "我們如何工作與學習。", wkDayD: "五種能力，三十三個工具。每一個都能開啟試試。", wkC1: "需求診斷", wkC2: "對話練習", wkC3: "引導", wkC4: "AI 輔助練習", wkC5: "遊戲、模擬與故事化內容", wkDayGo: "探索白天的作品", wkNightK: "下班以後", wkNightH: "我們如何生活與相處。", wkNightD: "下班以後做的二十七個小應用，每一個都在螢幕之外、某個人身邊收尾。", wkNightGo: "探索下班後的作品", wkFoot1: "這些工具怎麼被用上，一個案例一個案例", wkFoot2: "我為什麼做夜裡這些",
         workBtn: "看看作品",
-        contactLabel: "04 / 打個招呼",
+        contactLabel: "04 / 聊聊吧",
         navArcade: "近鄰", arcadeLabel: "04 / 近鄰", nbAfter: "下班以後", nbWalk: "走進去 →", nbGo: "走進近鄰", nbAll: "鎮上的每個地方", nbTitle: "一座為<em>身邊人</em>而建的小鎮。", nbP1: "近鄰是一座畫素小鎮。一個人逛，或者帶上朋友。給街坊留下你做的東西，借一本真的書，或者和遠方的人一起攀岩。", nbP2: "這和我的工作是同一個信念，只是在下班以後：人才是目的，螢幕應該讓我們更近。什麼都不做也算數。",
-        contactTitle: "一起做讓人<span class=\"accent-word\">願意分享</span>的學習。",
+        contactTitle: "美好的事，始於一場<span class=\"accent-word\">對話</span>。",
         contactCopy: "複製郵箱", copiedText: "✓ 已複製",
         drinkTooltip: "來一杯？", drinkGo: "隔壁 →",
         footerMade: "由 AI 與"
       }, "ca": {
         pageTitle: "WEI MENG — Arquitecte d'Aprenentatge i Dissenyador d'Experiències",
         roleSubtitle: "Arquitecte de L&D · Dissenyador d'Experiències",
-        navWho: "Qui soc", navWhat: "Què faig", navWork: "Portafoli", navContact: "Contacte",
+        navWho: "Qui soc", navWhat: "Com treballo", navWork: "Portafoli", navContact: "Contacte",
         heroKicker: "Hola, soc en Wei",
         heroTitle: "Dissenyo per al que passa <br class=\"hidden sm:inline\"><span class=\"accent-word\">entre</span> persones.",
-        heroDesc: "M'interessa com aprenem, com ens relacionem i com una experiència ben pensada pot canviar la manera de veure i de fer. Gairebé sempre es converteix en aprenentatge a la feina: pràctica real d'escolta, empatia i confiança que acaba en una conversa de veritat.",
+        heroDesc: "Dissenyo experiències d'aprenentatge, construeixo mons interactius i exploro com la tecnologia ens pot ajudar a aprendre els uns dels altres i a entendre'ns millor.",
         fExpK: "Experiència", fExp: "Més de 8 anys de L&D en tecnologia", fRoleK: "Rols", fLangK: "Idiomes",
         stat2Val: "3 barrets", stat2Label: "Facilitador · Formador · Coach",
         stat3Val: "3 idiomes",
@@ -704,31 +763,31 @@ img{filter:none}
         flipHint: "toca per girar", flipBack: "tornar",
         formalLabel: "El dossier formal",
         formalTitle: "Arquitecte Estratègic d'Experiències d'Aprenentatge",
-        formalDesc: "Més de 8 anys dissenyant marcs de competències i arquitectures d'aprenentatge per a equips tecnològics de ritme ràpid, amb base en la ciència de l'aprenentatge adult i l'avaluació basada en evidències, i centrat en les habilitats humanes que més importen ara que la IA assumeix la rutina.",
+        formalDesc: "Més de vuit anys en aprenentatge i desenvolupament empresarial, dissenyant experiències i marcs de competències basats en la ciència de l'aprenentatge adult i l'avaluació basada en evidències. Treballo on es troben l'aprenentatge, el disseny i la tecnologia.",
         realityLabel: "La realitat sense filtre",
         realityTitle: "Iniciador Professional de Converses",
         realityDesc: "Soc al·lèrgic a les fotos d'arxiu de models rient en sales de vidre. Els adults mai no perden les ganes d'aprendre: perden la paciència amb la formació que sembla paperassa. I el millor professor de la sala sol ser el col·lega del costat. La meva feina és donar-los una bona raó per trobar-se, alguna cosa de què valgui la pena parlar i prou espai per aprendre els uns dels altres.",
         realityFooter: "Les persones són el que importa.",
         rootsText: "Vaig créixer en un poble petit del nord de la Xina i vaig ser el primer de la família a anar a la universitat. Vaig passar aquells anys llegint Wang Xiaobo, A Cheng, Calvino i García Márquez en lloc d'enginyeria. Vaig seguir l'amor fins a Pequín i m'hi vaig quedar més de deu anys.",
         rootsLink: "La història completa →",
-        methodologyLabel: "02 / Què faig",
+        methodologyLabel: "02 / Com treballo",
         protocols: [
-          { tag: "01 · Diagnòstic", title: "Escoltar abans de construir",
-            desc: "Quan la direcció demana un “taller de comunicació”, sovint el que falta és seguretat psicològica o rols clars. Escolto les persones implicades i trobo la fricció real abans de dissenyar una sola diapositiva." },
-          { tag: "02 · Habilitats humanes", title: "Pràctica que acaba en una conversa real",
-            desc: "Escoltar, empatitzar, reparar, posar-se al lloc de l'altre. Dinàmiques breus i lúdiques fan parelles de col·legues —els personatges d'IA són només l'escalfament— i després el mòbil es guarda i comença la conversa real." },
-          { tag: "03 · Joc i història", title: "Jocs i drames per compartir",
-            desc: "Drames laborals per veure en grup i jocs que converteixen un mètode en les regles d'un món. La diversió baixa el risc perquè la gent s'atreveixi a practicar, i cada ronda acaba amb alguna cosa per provar amb un col·lega." },
-          { tag: "04 · Transmetre", title: "Tothom ensenya, tothom aprèn",
-            desc: "L'aprenentatge arrela quan es comparteix. Cada programa acaba amb les persones ensenyant el que han après a una altra persona: sense rànquings, sense alumnes, només companys." }
+          { tag: "01 · Escoltar", title: "Començar per les persones.",
+            desc: "Una petició de formació no sempre respon a un problema d'aprenentatge. Escolto abans de construir, buscant què necessiten realment les persones." },
+          { tag: "02 · Crear", title: "Donar forma a les idees.",
+            desc: "Convertir idees abstractes en experiències que puguem viure, explorar i a les quals puguem respondre, amb la pràctica, el joc i les històries." },
+          { tag: "03 · Aprendre", title: "Aprendre creant.",
+            desc: "Construir també és una manera d'aprendre. Cada projecte em convida a observar, qüestionar i reconsiderar allò que crec saber." },
+          { tag: "04 · Connectar", title: "Deixar espai per a les persones.",
+            desc: "La tecnologia pot preparar el terreny. El que importa és allò que descobrim, compartim i aprenem els uns dels altres." }
         ],
-        workLabel: "03 / Portafoli", workLive: "Demos en directe", workStudio: "El portafoli · de dia i de nit",
+        workLabel: "03 / El que creo", workStudio: "El portafoli · de dia i de nit",
         workTitle: "Aprenentatge que acaba en conversa",
-        wkSwDay: "Dia", wkSwNight: "Nit", wkTitle: "Petites experiències. Possibilitats amb sentit.", workDesc: "Un mètode, dos torns. De dia construeix eines per a equips; fora d'hores, petites apps per a la gent de la teva vida. Totes acaben entre dues persones.", wkDayK: "De dia", wkDayH: "La caixa d'eines.", wkDayD: "Trenta-tres eines en cinc capacitats. Cada una s'obre per provar-la.", wkC1: "Anàlisi de necessitats", wkC2: "Pràctica de conversa", wkC3: "Facilitació", wkC4: "Pràctica amb IA", wkC5: "Jocs, simulacions i mitjans narratius", wkDayGo: "Obrir la caixa d'eines", wkNightK: "Fora d'hores", wkNightH: "Les finestres enceses.", wkNightD: "Vint-i-set petites apps fetes fora d'hores; cadascuna acaba fora de la pantalla, al costat d'algú.", wkNightGo: "Veure les finestres enceses", wkFoot1: "Com s'usen les eines, cas per cas", wkFoot2: "Per què faig les de la nit",
+        wkSwDay: "Dia", wkSwNight: "Nit", wkTitle: "Petites experiències. Possibilitats amb sentit.", workDesc: "Un mètode, dos torns. De dia construeix eines per a equips; fora d'hores, petites apps per a la gent de la teva vida. Totes acaben entre dues persones.", wkDayK: "De dia", wkDayH: "Com treballem i aprenem.", wkDayD: "Trenta-tres eines en cinc capacitats. Cada una s'obre per provar-la.", wkC1: "Anàlisi de necessitats", wkC2: "Pràctica de conversa", wkC3: "Facilitació", wkC4: "Pràctica amb IA", wkC5: "Jocs, simulacions i mitjans narratius", wkDayGo: "Explorar de dia", wkNightK: "Fora d'hores", wkNightH: "Com vivim i ens relacionem.", wkNightD: "Vint-i-set petites apps fetes fora d'hores; cadascuna acaba fora de la pantalla, al costat d'algú.", wkNightGo: "Explorar fora d'hores", wkFoot1: "Com s'usen les eines, cas per cas", wkFoot2: "Per què faig les de la nit",
         workBtn: "Veure la feina",
-        contactLabel: "04 / Saludem-nos",
+        contactLabel: "04 / Parlem",
         navArcade: "A Prop", arcadeLabel: "04 / A Prop", nbAfter: "fora d'hores", nbWalk: "Entra →", nbGo: "Entra a A Prop", nbAll: "Tots els llocs del poble", nbTitle: "Un poble per a <em>la teva gent</em>.", nbP1: "A Prop és un poblet pixelat. Passeja sol o amb un amic. Deixa als veïns alguna cosa feta per tu, agafa en préstec un llibre de veritat o escala amb algú de lluny.", nbP2: "És la mateixa idea que la meva feina, fora d'hores: les persones són el que importa, i una pantalla ens hauria d'acostar. No fer res també compta.",
-        contactTitle: "Creem aprenentatges que la gent <span class=\"accent-word\">comparteixi</span>.",
+        contactTitle: "Les coses bones comencen amb una <span class=\"accent-word\">conversa</span>.",
         contactCopy: "Copiar correu", copiedText: "✓ Copiat",
         drinkTooltip: "una copa?", drinkGo: "Al Costat →",
         footerMade: "Fet amb IA i"
@@ -759,23 +818,25 @@ img{filter:none}
       document.getElementById('face-reality').setAttribute('aria-hidden', String(!isFlipped));
       document.getElementById('face-reality').toggleAttribute('inert', !isFlipped);
       document.getElementById('face-formal').toggleAttribute('inert', isFlipped);
+      document.getElementById('identity-viewport').setAttribute('aria-label', isFlipped ? t().flipBack : t().flipHint);
     }
     function toggleCardFace() { setCardFace(isFlipped ? 'formal' : 'reality'); }
 
     /* ---------- 03 The portfolio card: day on one face, night on the other ---------- */
-    function wkFlip() {
+    function wkFlip(fromControl = false) {
       const v = document.getElementById('wk-flip'), night = v.classList.toggle('flipped');
       const d = document.getElementById('wk-day'), n = document.getElementById('wk-night');
       d.setAttribute('aria-hidden', String(night)); n.setAttribute('aria-hidden', String(!night));
       d.toggleAttribute('inert', night); n.toggleAttribute('inert', !night);
+      if (fromControl) (night ? n : d).querySelector('.wk-sw').focus({preventScroll:true});
     }
 
     /* ---------- 02 What I do: four rows ---------- */
     const WM_ICONS = [
-      '<svg class="ic-ear" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 20a5 5 0 0 0 10 0c0-3 2-4 2-7.5a7 7 0 0 0-14 0"/><path class="w1" d="M12.5 13.5a2.5 2.5 0 0 1 5 0"/><path class="w2" d="M7 9a8 8 0 0 1 2-2.5" opacity=".7"/><path class="w3" d="M4.5 7.5A11 11 0 0 1 7 4" opacity=".45"/></svg>',
-      '<svg class="ic-talk" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ba" d="M3 6h12v8H8l-3 3v-3H3z"/><path class="bb" d="M25 12H14v8h7l3 3v-3h1z" fill="currentColor" fill-opacity=".18"/></svg>',
-      '<svg class="ic-die" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><g class="cube"><rect x="5" y="5" width="18" height="18" rx="4"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="14" cy="14" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/></g></svg>',
-      '<svg class="ic-pass" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="p1" cx="6" cy="14" r="3.2"/><path class="arrow" d="M11 14h7m-3-3 3 3-3 3"/><circle class="p2" cx="22.5" cy="14" r="3.2" fill="currentColor" fill-opacity=".18"/></svg>'
+      '<svg class="ic-listen" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="listener"><circle cx="10" cy="9" r="3.6"/><path d="M3.5 23v-2.2a6.5 6.5 0 0 1 13 0V23"/></g><path class="echo-near" d="M18 7.5q4 3.5 0 7"/><path class="echo-far" d="M21 4.5q6.4 6.5 0 13" opacity=".55"/><circle class="heard" cx="15" cy="10.7" r="1" fill="currentColor" stroke="none" opacity="0"/></svg>',
+      '<svg class="ic-make" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="plane-top"><path d="M3.5 9 14 3.5 24.5 9 14 14.5Z" fill="currentColor" fill-opacity=".08"/><path class="paper-crease" d="m14 3.5 1.5 5.1 9 .4" stroke-width=".95" opacity=".5"/></g><path class="plane-middle" d="m3.5 14 10.5 5.5L24.5 14" opacity=".75"/><path class="plane-base" d="m3.5 19 10.5 5.5L24.5 19" opacity=".48"/></svg>',
+      '<svg class="ic-learn" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="sprout"><path d="M13.5 24.5q1-4.8.5-9"/><path class="leaf-a" d="M14 19C7.5 19 6 14.5 6 12c4 0 7.5 2.2 8 7Z" fill="currentColor" fill-opacity=".08"/><path class="leaf-b" d="M14 15.5c0-4.7 3.5-7.5 7.5-8 .2 4-2.5 7.8-7.5 8Z" fill="currentColor" fill-opacity=".12"/></g><path class="learning-arc" d="M4 11a10.5 10.5 0 0 1 17.5-5.8M21.5 2.8V5.7h-3" opacity=".7"/></svg>',
+      '<svg class="ic-room" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g class="person-left"><circle cx="6.5" cy="8" r="3"/><path d="M2.5 22v-3a4 4 0 0 1 8 0v3"/></g><g class="person-right"><circle cx="21.5" cy="8" r="3"/><path d="M17.5 22v-3a4 4 0 0 1 8 0v3"/></g><path class="shared" d="M11 12.5Q14 10.5 17 12.5" stroke-dasharray="1 2.4" opacity=".65"/><path class="small-spark" d="M14 14.5v4m-2-2h4" stroke-width="1.2" opacity="0"/></svg>'
     ];
     function renderSlide() {
       const box = document.getElementById('whatido'); if (!box) return; box.innerHTML = '';
@@ -787,6 +848,12 @@ img{filter:none}
         const h = document.createElement('h3'); h.className = 'wm-h'; h.textContent = p.title;
         const d = document.createElement('p'); d.className = 'wm-d'; d.textContent = p.desc;
         body.append(h, d); li.append(ic, tag, body); box.appendChild(li);
+        let gestureTimer;
+        li.addEventListener('click', () => {
+          if (!matchMedia('(hover:none), (pointer:coarse)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+          clearTimeout(gestureTimer); li.classList.remove('wm-touched'); void ic.offsetWidth;
+          li.classList.add('wm-touched'); gestureTimer = setTimeout(() => li.classList.remove('wm-touched'), 1400);
+        });
       });
     }
 
@@ -811,6 +878,9 @@ img{filter:none}
         if (v) el.innerHTML = v;
       });
       document.getElementById('drink-link').setAttribute('aria-label', t().drinkTooltip);
+      document.querySelector('#wk-day .wk-sw').setAttribute('aria-label', t().wkSwNight);
+      document.querySelector('#wk-night .wk-sw').setAttribute('aria-label', t().wkSwDay);
+      document.getElementById('identity-viewport').setAttribute('aria-label', isFlipped ? t().flipBack : t().flipHint);
       document.querySelectorAll('.sec-lab').forEach(el => {
         const m = /^(\d+)\s*\/\s*(.*)$/.exec(el.textContent.trim()); if (!m) return;
         el.textContent = ''; const n = document.createElement('b'); n.className = 'sec-n'; n.textContent = m[1]; el.append(n, m[2]);
@@ -857,6 +927,21 @@ img{filter:none}
     /* ---------- Init ---------- */
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
+    /* The shared ball sets __wmFlip when it starts the nudge. Persist only this small local preference. */
+    (function onceIdentityHint() {
+      const card = document.getElementById('identity-viewport'), key = 'wm_identity_ball_hint_v1';
+      let seen = false;
+      try { seen = localStorage.getItem(key) === '1'; } catch (_) {}
+      Object.defineProperty(card, '__wmFlip', { configurable:true, get:() => seen, set(value) {
+        if (!value) return; seen = true;
+        try { localStorage.setItem(key, '1'); } catch (_) {}
+      }});
+      // If the reader discovers either face first, a reminder is no longer necessary.
+      for (const el of [card, document.getElementById('tab-formal'), document.getElementById('tab-reality')]) {
+        el.addEventListener('click', () => { card.__wmFlip = 1; });
+        el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') card.__wmFlip = 1; });
+      }
+    })();
     setCardFace('formal');
     (function init() {
       let saved = null;
