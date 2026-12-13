@@ -202,7 +202,9 @@
 
     /* 01 the dossier: lifts a touch when you reach for it */
     .flip-viewport { transition: transform .5s var(--ease); }
-    @media (hover:hover) and (pointer:fine) { .flip-viewport:hover { transform: translateY(-2px); } }
+    /* A small lift and tilt suggests a physical card that can be turned over. */
+    @media (hover:hover) and (pointer:fine) { .flip-viewport:hover { transform: translateY(-3px) rotate(-.4deg); } }
+    @media (prefers-reduced-motion:reduce) { .flip-viewport:hover { transform:none; } }
     .flip-face { box-shadow: 0 1px 2px rgba(23,23,26,.04), 0 18px 40px -30px rgba(23,23,26,.35); }
 
     /* 02 how I work: small illustrations with restrained movement */
