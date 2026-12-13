@@ -19,6 +19,13 @@ The Journal uses restrained, warm editorial vector illustration. Anatomical cred
 - Give the fabric a restrained seam or cuff band only if appropriate to the garment and scale. A knit cuff may have two or three quiet ribs at close range; plain shirts and jackets may need only a single edge. Use garment colours and subtle shadows, not universal dark outlines.
 - For a raised hand or bent elbow, distinguish the forearm from the torso using a small tonal change or fold rather than an outline around the entire arm. Keep the gesture anatomically believable and preserve its emotional intent.
 
+## Naturalness at the intended scale
+
+- A natural hand is not a detailed hand. Prioritise the overall gesture, relaxed finger curvature, believable contact and the silhouette of the sleeve-to-wrist transition. Preserve the Journal's flat editorial rendering.
+- Let adjacent fingers overlap or group naturally when they bend, rest or hold an object. Separate only the digits that the viewpoint and gesture make visible; avoid equally spaced fingers, comb-like projections and heavy outlines.
+- Never add nails, knuckle marks, cuff ribs or fabric folds merely to make a hand look finished. A single tonal plane or subtle seam can carry the form. If a detail does not improve the gesture at reading size, omit it.
+- Review each pose independently, including mirrored figures, hidden animation frames and alternative discovery outcomes. A reusable path is appropriate only if the same gesture, perspective and sleeve angle genuinely recur.
+
 ## Review checklist
 
 Inspect each pose at its actual journal display size and enlarged. Check the wrist/cuff, orientation, finger count where visible, thumb placement, relative finger lengths, object contact, shadows and any animation states. Review mirrored and repeated poses independently. Preserve scene composition, narrative meaning and interactive controls. Use SVG paths, not raster replacements, for existing inline vector artwork.
