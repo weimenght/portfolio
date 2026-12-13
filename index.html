@@ -266,23 +266,9 @@
     /* 04: the email goes coral too */
     #contact a[href^="mailto"]:hover { background:#E2553F !important; }
 
-    /* A quiet footnote to the Reality statement. Top-layer popover escapes the flipping card. */
+    /* Closing line of the Reality statement. */
     .reality-closing{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
     .reality-closing>p{margin:0;min-width:0}
-    /* A small marginal note, independent of the four-part practice card. */
-    .journal-bridge{display:flex;justify-content:flex-end;margin-top:12px!important}
-    #reality-journal-link{display:inline-flex;align-items:center;gap:9px;max-width:100%;min-height:44px;padding:4px 5px;color:var(--muted,#6B6A70);text-decoration:none;border-radius:6px}
-    .journal-mark{width:32px;height:32px;color:var(--accent);overflow:visible;flex:none;transform:rotate(-12deg);transition:transform .55s var(--ease)}
-    .journal-note-copy{display:grid;gap:2px;min-width:0}
-    #journal-bridge-heading{font:italic 400 20px/1.15 "Instrument Serif",Georgia,serif;color:var(--ink)}
-    #journal-bridge-label{font:400 10px/1.4 "Space Mono",monospace;letter-spacing:.025em;color:var(--muted,#6B6A70)}
-    .journal-note-arrow{font-size:14px;color:var(--accent);align-self:center;transition:transform .35s var(--ease)}
-    #reality-journal-link:hover .journal-mark,#reality-journal-link:focus-visible .journal-mark{transform:rotate(28deg)}
-    #reality-journal-link:hover .journal-note-arrow{transform:translate(2px,-2px)}
-    #reality-journal-link:hover #journal-bridge-heading{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
-    #reality-journal-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    @media(max-width:639px){.journal-bridge{justify-content:flex-start}}
-    @media(prefers-reduced-motion:reduce){.journal-mark,.journal-note-arrow{transition:none;transform:none!important}}
 </style>
   <script>document.documentElement.classList.add('js');</script>
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)"><style id="fb-dark">
@@ -444,18 +430,6 @@ img{filter:none}
         <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-muted sec-lab" data-i18n="methodologyLabel">02 / What I Do</span>
       </div>
       <ol id="whatido" class="wm-list bg-white rounded-3xl border border-line overflow-hidden"></ol>
-      <aside class="journal-bridge">
-        <a id="reality-journal-link" href="/journal/" aria-label="Three Literacies — Read the learning journal">
-          <svg class="journal-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M32 34C6 31 12 5 27 9C42 12 47 33 32 34Z"/>
-            <path d="M32 34C32 9 59 14 57 29C55 45 35 49 32 34Z" opacity=".76"/>
-            <path d="M32 34C53 48 32 64 20 53C8 42 15 29 32 34Z" opacity=".56"/>
-            <circle cx="32" cy="34" r="3" fill="currentColor" stroke="none"/>
-          </svg>
-          <span class="journal-note-copy"><span id="journal-bridge-heading">Still learning, still building.</span><span id="journal-bridge-label">Three Literacies · Learning journal</span></span>
-          <span class="journal-note-arrow" aria-hidden="true">↗</span>
-        </a>
-      </aside>
     </section>
 
     <!-- 03 PORTFOLIO -->
@@ -772,16 +746,6 @@ img{filter:none}
     const TAB_OFF = 'tab px-3 py-1 rounded-md transition-all text-muted hover:text-ink';
 
 
-    /* Localised editorial journal invitation. */
-    const realityJournalCopy={"en":["Three Literacies experiment","I’m exploring how technology, human experience and creative practice can work together to create better conditions for people to learn from one another. I learn by building, reflecting and testing ideas in real experiences.","Read the learning journal"],"zh":["三种素养实验","我正在探索如何将技术、人类体验与创意实践结合起来，为人们彼此学习创造更好的条件。我通过动手构建、反思和在真实体验中检验想法来学习。","阅读学习日志"],"es":["Experimento de las tres alfabetizaciones","Exploro cómo la tecnología, la experiencia humana y la práctica creativa pueden combinarse para crear mejores condiciones para aprender unos de otros. Aprendo construyendo, reflexionando y poniendo a prueba ideas en experiencias reales.","Leer el diario de aprendizaje"],"zh-Hant":["三種素養實驗","我正在探索如何將科技、人類體驗與創意實踐結合起來，為人們彼此學習創造更好的條件。我透過動手建構、反思和在真實體驗中驗證想法來學習。","閱讀學習日誌"],"ca":["Experiment de les tres literacitats","Exploro com la tecnologia, l’experiència humana i la pràctica creativa poden combinar-se per crear millors condicions per aprendre els uns dels altres. Aprenc construint, reflexionant i posant a prova idees en experiències reals.","Llegir el diari d’aprenentatge"]};
-    const journalBridgeCopy={en:["Still learning, still building.","Three Literacies · Learning journal"],zh:["继续学习，继续创造。","三种素养 · 学习日志"],"zh-Hant":["繼續學習，繼續創造。","三種素養 · 學習日誌"],es:["Sigo aprendiendo, sigo construyendo.","Tres alfabetizaciones · Diario de aprendizaje"],ca:["Continuo aprenent, continuo construint.","Tres literacitats · Diari d’aprenentatge"]};
-    function syncRealityJournal(lang){
-      const words=realityJournalCopy[lang]||realityJournalCopy.en;
-      const bridge=journalBridgeCopy[lang]||journalBridgeCopy.en;
-      document.getElementById('journal-bridge-heading').textContent=bridge[0];
-      document.getElementById('journal-bridge-label').textContent=bridge[1];
-      document.getElementById('reality-journal-link').setAttribute('aria-label',words[0]+' — '+words[2]);
-    }
 
     function setCardFace(face) {
       isFlipped = face === 'reality';
@@ -834,7 +798,6 @@ img{filter:none}
     function setLanguage(lang) {
       if (!translations[lang]) return;
       currentLang = lang;
-      syncRealityJournal(lang);
       document.documentElement.lang = (/*i18n*/lang === 'zh' ? 'zh-CN' : (lang === "zh-Hant" ? "zh-TW" : lang));
       document.getElementById('page-title').textContent = t().pageTitle;
       document.getElementById('lang-btn-label').textContent = langLabels[lang];
