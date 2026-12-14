@@ -180,8 +180,8 @@ footer.fbf { margin:0; padding:32px 0 20px; border-top:1px solid var(--line) }
   .identity>span { padding-left:7px }
   .language { margin-left:auto; order:2 }
   #quick-mode { order:1; margin-left:auto }
-  .mast:has(#quick-mode:not([hidden])) .language { margin-left:0 }
-  .mast:has(#quick-mode:not([hidden])) .identity>span { display:none }
+  .mast.compact .language { margin-left:0 }
+  .mast.compact .identity>span { display:none }
   .mast nav { order:3; width:100%; margin:0; gap:0 16px }
   section[id],main[id] { scroll-margin-block-start:108px }
   .hero { padding:24px 0 30px }
@@ -273,3 +273,15 @@ section[id],main[id],.interaction,.steps,.collection-drawer,button,a { scroll-ma
  .direction { margin-left:6px }
  .perspective-row .kicker { margin-right:12px }
 }
+
+/* Keep the compact switch in one row, including browsers without :has(). */
+@media(max-width:370px){
+ .mast.compact .wm-wordmark { display:none }
+ .mast.compact .mast-in { column-gap:4px }
+}
+@supports not (margin-inline:auto){
+ .actions a:first-child { margin-right:16px }
+ .mast.compact #quick-mode { margin-right:6px }
+}
+.fbf-row svg { width:1em; height:1em; vertical-align:middle }
+.fbf-row .fbf-ico { min-width:22px; justify-content:center }

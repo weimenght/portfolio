@@ -175,6 +175,7 @@ function updateCompactSwitch(){
  if(document.documentElement.style.getPropertyValue('--mast-offset')!==offset)
   document.documentElement.style.setProperty('--mast-offset',offset);
  compactPerspective.hidden=!fullPerspective || fullPerspective.getBoundingClientRect().bottom>=header.bottom;
+ document.querySelector(".mast").classList.toggle("compact",!compactPerspective.hidden);
 }
 function scheduleCompactSwitch(){
  if(!scrollFrame)scrollFrame=requestAnimationFrame(updateCompactSwitch);
