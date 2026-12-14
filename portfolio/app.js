@@ -293,7 +293,7 @@ document.addEventListener('pointerdown',e=>{
  if(!languagePicker.contains(e.target))languagePicker.open=false;
 });
 languagePicker.addEventListener('focusout',e=>{
- if(!languagePicker.contains(e.relatedTarget))languagePicker.open=false;
+ if(e.relatedTarget&&!languagePicker.contains(e.relatedTarget))languagePicker.open=false;
 });
 window.addEventListener('fbl:lang',()=>{if(window.FBL)setPortfolioLanguage(window.FBL.get());});
 window.addEventListener('popstate',()=>{
