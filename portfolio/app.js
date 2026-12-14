@@ -5,7 +5,7 @@ function preferredLanguage(q) {
  const requested=q.get('lang') || q.get('fbl');
  if(langs.includes(requested)) return requested;
  try{
-  const saved=localStorage.getItem('fbl_lang') || localStorage.getItem('wm_preferred_lang');
+  const saved=localStorage.getItem('wm_preferred_lang') || localStorage.getItem('wm_cases_lang') || localStorage.getItem('fbl_lang');
   if(langs.includes(saved))return saved;
  }catch{}
  return 'en';
@@ -19,8 +19,8 @@ function requestedMode(q) {
 let mode = requestedMode(query);
 let group = 'all', term = '', expanded = false;
 let current = '', step = 0;
-const baseJournal = 'https://wei-meng.org/journal/';
-const storyURL = 'https://wei-meng.org/story/';
+const baseJournal = '/journal/';
+const storyURL = '/story/';
 const root = document.getElementById('main');
 const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const t = key => copy[key][langs.indexOf(lang)];
@@ -190,18 +190,12 @@ function render(reset=true){
  document.documentElement.dataset.mode=(id==='nearby'?'night':id&&id!=='literacies'?'day':mode);
  document.title=(id?projectName(id):t('selected'))+' — Wei Meng';
  document.querySelector('.skip').textContent=t('skip');
- document.querySelector('.identity').href='https://wei-meng.org/';
+ document.querySelector('.identity').href='/';
  document.getElementById('portfolio-label').textContent=t('portfolio');
  document.getElementById('nav').innerHTML=[['selected','navwork'],['collections','collections'],['learning','journal']].map(([a,k])=>'<a href="'+urlFor(a)+'">'+label(k)+'</a>').join('');
  const picker=document.getElementById('lang');
- for(const option of picker.querySelectorAll('[data-language]')){
-  const selected=option.dataset.language===lang;
-  option.setAttribute('aria-pressed',String(selected));
-  if(selected){
-   document.getElementById('lang-code').textContent=option.textContent;
-   picker.querySelector('summary').setAttribute('aria-label',t('language')+' · '+option.textContent);
-  }
- }
+ document.getElementById('lang-code').textContent=window.FBL?.SHORT?.[lang] || ({en:'EN',zh:'简中','zh-Hant':'繁中',es:'ES',ca:'CA'})[lang];
+ picker.setAttribute('aria-label',t('language')+' · '+document.getElementById('lang-code').textContent);
  const keepDrawer=document.querySelector('.collection-drawer[open]');
  root.innerHTML=id?casePage(id):home();
  if(!id&&keepDrawer&&location.hash!=='#top')document.querySelector('.collection-drawer').open=true;
@@ -269,32 +263,11 @@ function setPortfolioLanguage(next){
  if(!langs.includes(next)||next===lang)return;
  lang=next;
  history.replaceState(null,'',urlFor(location.hash));
- try{localStorage.setItem('wm_preferred_lang',lang);localStorage.setItem('fbl_lang',lang);}catch{}
+ try{localStorage.setItem('wm_preferred_lang',lang);localStorage.setItem('wm_cases_lang',lang);}catch{}
  render(false);
 }
+window.FBL_GET=()=>lang;
 window.FBL_SET=setPortfolioLanguage;
-const languagePicker=document.getElementById('lang');
-const languageTrigger=languagePicker.querySelector('summary');
-languagePicker.addEventListener('click',e=>{
- const option=e.target.closest('[data-language]');
- if(!option)return;
- setPortfolioLanguage(option.dataset.language);
- window.FBL?.set(lang);
- languagePicker.open=false;
- languageTrigger.focus({preventScroll:true});
-});
-languagePicker.addEventListener('keydown',e=>{
- if(e.key!=='Escape'||!languagePicker.open)return;
- e.preventDefault();
- languagePicker.open=false;
- languageTrigger.focus({preventScroll:true});
-});
-document.addEventListener('pointerdown',e=>{
- if(!languagePicker.contains(e.target))languagePicker.open=false;
-});
-languagePicker.addEventListener('focusout',e=>{
- if(e.relatedTarget&&!languagePicker.contains(e.relatedTarget))languagePicker.open=false;
-});
 window.addEventListener('fbl:lang',()=>{if(window.FBL)setPortfolioLanguage(window.FBL.get());});
 window.addEventListener('popstate',()=>{
  const q=new URLSearchParams(location.search);mode=requestedMode(q);lang=preferredLanguage(q);render();

@@ -6,8 +6,8 @@
 @font-face { font-family:Syne; src:url(/fonts/syne-latin-700-normal.woff2); font-weight:700; font-display:swap }
 
 :root {
-  --bg:#f4eee3; --paper:#fbf8f2; --ink:#241f1b; --red:#a4442b; --muted:#665d53;
-  --line:#d4c9b9; --control-line:#978a79; --inset:#ede5d8; --btn:var(--ink); --btntext:var(--paper);
+  --bg:#F4EEE3; --paper:#FBF8F2; --ink:#241F1B; --red:#A4442B; --muted:#7A6F63;
+  --line:#DED4C4; --control-line:#978a79; --inset:#ede5d8; --btn:var(--ink); --btntext:var(--paper);
   --serif:Fraunces,Georgia,"Songti SC","Songti TC","Noto Serif CJK SC",serif;
   --sans:Figtree,system-ui,"PingFang SC","PingFang TC","Microsoft YaHei",sans-serif;
   --gutter:clamp(20px,4vw,40px); --frame:1024px; color-scheme:light;
@@ -39,24 +39,17 @@ section[id],main[id] { scroll-margin-block-start:84px }
 .skip:focus { top:8px }
 .mast { position:sticky; z-index:4; top:0; border-bottom:1px solid var(--line); background:var(--bg) }
 .mast-in,.identity,.mast nav { display:flex; align-items:center }
-.mast-in { gap:12px; min-height:64px; flex-wrap:wrap }
+.mast-in { gap:8px 12px; min-height:64px; flex-wrap:wrap; padding-block:10px }
 .identity { gap:9px; min-height:44px; white-space:nowrap }
-.identity img { width:35px; height:35px }
-.identity .wm-wordmark,.fbf-nm-wm .fbf-name { font:700 16px/1 Syne,Figtree,system-ui,sans-serif; letter-spacing:-.01em; white-space:nowrap }
+.identity img { width:36px; height:36px }
+.identity .wm-wordmark,.fbf-nm-wm .fbf-name { font:700 14px/1 Syne,Figtree,system-ui,sans-serif; letter-spacing:-.01em; white-space:nowrap }
 .identity>span { border-left:1px solid var(--line); padding-left:10px; font-size:13px; color:var(--muted) }
 .mast nav { margin-left:auto; gap:16px; flex-wrap:wrap }
 .mast nav a,.fbf-row a { display:inline-flex; align-items:center; min-height:44px }
 .mast nav a,.language { font-size:14px; font-weight:600 }
-.language { position:relative; min-width:76px; min-height:44px; border:1px solid var(--line); border-radius:999px }
-.language svg { position:absolute; left:11px; pointer-events:none }
-.language summary { display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; min-height:42px; padding:0 10px 0 31px; list-style:none; border-radius:inherit }
-.language summary::-webkit-details-marker { display:none }
-.language summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg) }
-.language-options { position:absolute; z-index:1; top:calc(100% + 6px); right:0; width:124px; padding:5px; border:1px solid var(--control-line); border-radius:14px; background:var(--paper); box-shadow:0 8px 20px #0002 }
-.language-options button { display:block; width:100%; min-height:44px; padding:0 12px; text-align:left; border:0; border-radius:9px; background:transparent }
-.language-options button:hover,.language-options button[aria-pressed=true] { background:var(--inset) }
-.language-options button[aria-pressed=true] { color:var(--red); font-weight:700 }
-.language-options button[aria-pressed=true]::after { content:"✓"; float:right }
+.language { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:76px; min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink); font:600 12px/1 var(--sans) }
+.language svg { width:14px; height:14px; flex:none }
+
 [hidden] { display:none!important }
 
 .primary,.textlink,.more,.switch button,.filters button,.steps button {
@@ -292,4 +285,23 @@ section[id],main[id],.interaction,.steps,.collection-drawer,button,a { scroll-ma
 .fbf-row svg { width:1em; height:1em; vertical-align:middle }
 .fbf-row .fbf-ico { min-width:22px; justify-content:center }
 
-.language summary svg { top:13px }
+
+
+/* The WM shell uses the same type roles and accessible controls on every page.
+   Day / Night remains a perspective within the portfolio, not an OS theme toggle. */
+@font-face { font-family:Fraunces; src:url(/fonts/g/fraunces-latin-500-normal.woff2); font-weight:500; font-display:swap }
+@font-face { font-family:Fraunces; src:url(/fonts/g/fraunces-latin-600-normal.woff2); font-weight:600; font-display:swap }
+@font-face { font-family:Figtree; src:url(/fonts/g/figtree-latin-500-normal.woff2); font-weight:500; font-display:swap }
+main h1,main h2 { font-weight:500 }
+main h3 { font-weight:600 }
+:root:lang(zh) { --serif:Fraunces,"Songti SC","Noto Serif CJK SC","Noto Serif SC",serif; --sans:Figtree,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif }
+:root:is(:lang(zh-Hant),:lang(zh-TW),:lang(zh-HK)) { --serif:Fraunces,"Songti TC","Noto Serif CJK TC","Noto Serif TC",serif; --sans:Figtree,"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif }
+html body .fbl-menu { background:var(--paper); color:var(--ink); border-color:var(--line); font:500 14px/1.3 var(--sans) }
+html body .fbl-menu button { min-height:44px }
+html body .fbl-menu button:hover,html body .fbl-menu button:focus-visible { background:var(--bg) }
+html body .fbl-menu small { font:500 12px/1 var(--sans); color:var(--muted) }
+html body .fbl-menu button[aria-checked=true] small { color:var(--red) }
+.mast :is(a,button):focus-visible,footer.fbf a:focus-visible,html body .fbl-menu button:focus-visible { outline:2px solid var(--red); outline-offset:3px }
+footer.fbf { font-family:var(--sans) }
+footer.fbf .fbf-name { font:700 14px/1 Syne,var(--sans); letter-spacing:-.01em }
+@media(max-width:639px){.identity .wm-wordmark,footer.fbf .fbf-name{font-size:13px}}
