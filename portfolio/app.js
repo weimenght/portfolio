@@ -193,7 +193,15 @@ function render(reset=true){
  document.querySelector('.identity').href='https://wei-meng.org/';
  document.getElementById('portfolio-label').textContent=t('portfolio');
  document.getElementById('nav').innerHTML=[['selected','navwork'],['collections','collections'],['learning','journal']].map(([a,k])=>'<a href="'+urlFor(a)+'">'+label(k)+'</a>').join('');
- const select=document.getElementById('lang');select.value=lang;select.setAttribute('aria-label',t('language'));
+ const picker=document.getElementById('lang');
+ for(const option of picker.querySelectorAll('[data-language]')){
+  const selected=option.dataset.language===lang;
+  option.setAttribute('aria-pressed',String(selected));
+  if(selected){
+   document.getElementById('lang-code').textContent=option.textContent;
+   picker.querySelector('summary').setAttribute('aria-label',t('language')+' · '+option.textContent);
+  }
+ }
  const keepDrawer=document.querySelector('.collection-drawer[open]');
  root.innerHTML=id?casePage(id):home();
  if(!id&&keepDrawer&&location.hash!=='#top')document.querySelector('.collection-drawer').open=true;
@@ -265,10 +273,27 @@ function setPortfolioLanguage(next){
  render(false);
 }
 window.FBL_SET=setPortfolioLanguage;
-document.getElementById('lang').addEventListener('change',e=>{
- setPortfolioLanguage(e.target.value);
+const languagePicker=document.getElementById('lang');
+const languageTrigger=languagePicker.querySelector('summary');
+languagePicker.addEventListener('click',e=>{
+ const option=e.target.closest('[data-language]');
+ if(!option)return;
+ setPortfolioLanguage(option.dataset.language);
  window.FBL?.set(lang);
- document.getElementById('lang').focus({preventScroll:true});
+ languagePicker.open=false;
+ languageTrigger.focus({preventScroll:true});
+});
+languagePicker.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||!languagePicker.open)return;
+ e.preventDefault();
+ languagePicker.open=false;
+ languageTrigger.focus({preventScroll:true});
+});
+document.addEventListener('pointerdown',e=>{
+ if(!languagePicker.contains(e.target))languagePicker.open=false;
+});
+languagePicker.addEventListener('focusout',e=>{
+ if(e.relatedTarget&&!languagePicker.contains(e.relatedTarget))languagePicker.open=false;
 });
 window.addEventListener('fbl:lang',()=>{if(window.FBL)setPortfolioLanguage(window.FBL.get());});
 window.addEventListener('popstate',()=>{
