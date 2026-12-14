@@ -96,7 +96,7 @@ function tileArt(id) {
 }
 function tile(id, cls=''){
  const p=projects[id], url=urlFor('case/'+id);
- return '<article class="tile '+cls+'"><div class="tile-art">'+tileArt(id)+'</div><div class="tile-copy"><p class="kicker">'+label(p.category)+'</p><h3><a href="'+url+'">'+esc(projectName(id))+' '+glyph('→')+'</a></h3><p>'+label(p.short)+'</p></div></article>';
+ return '<article class="tile '+cls+'"><div class="tile-art">'+tileArt(id)+'</div><div class="tile-copy"><p class="kicker">'+label(p.category)+'</p><h3><a href="'+url+'">'+label(p.question)+' '+glyph('→')+'</a></h3><p>'+esc(projectName(id))+'</p></div></article>';
 }
 function hero(){
  const night=mode==='night';
@@ -115,8 +115,8 @@ function selected(){
 }
 function shelf(){
  const night=mode==='night';
- return '<section class="shelf" id="collections" tabindex="-1"><div class="wrap"><p class="kicker accent">'+label('collections')+'</p><div class="shelf-head"><div><h2>'+(night?'After Hours':'FREE//BUILDER')+'</h2><p>'+label(night?'ahshort':'flead')+'</p></div>'+link(night?'https://www.after-hours.work/':'https://www.freebuilder.net/',t('visit'))+'</div><div class="tools"><label class="search">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>'+'<input type="search" id="search" aria-label="'+label('search')+'" placeholder="'+label('search')+'" value="'+esc(term)+'"></label>'+
- (night?'':'<div class="filters" role="group" aria-label="'+label('collections')+'">'+['all','diag','pair','room','ai','play'].map(k=>'<button type="button" data-group="'+k+'" aria-pressed="'+(group===k)+'">'+label(k)+'</button>').join('')+'</div>')+'</div><p class="result-count" role="status" id="count"></p><div id="results"></div></div></section>';
+ return '<section class="shelf" id="collections" tabindex="-1"><div class="wrap"><p class="kicker accent">'+label('collections')+'</p><div class="shelf-head"><div><h2>'+(night?'After Hours':'FREE//BUILDER')+'</h2><p>'+label(night?'ahshort':'flead')+'</p></div>'+link(night?'https://www.after-hours.work/':'https://www.freebuilder.net/',t('visit'))+'</div><details class="collection-drawer" '+(location.hash==='#collections'||group!=='all'||term?'open':'')+'><summary>'+label('browse')+' · '+collections[mode].length+'</summary><div class="tools"><label class="search">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>'+'<input type="search" id="search" aria-label="'+label('search')+'" placeholder="'+label('search')+'" value="'+esc(term)+'"></label>'+
+ (night?'':'<div class="filters" role="group" aria-label="'+label('collections')+'">'+['all','diag','pair','room','ai','play'].map(k=>'<button type="button" data-group="'+k+'" aria-pressed="'+(group===k)+'">'+label(k)+'</button>').join('')+'</div>')+'</div><p class="result-count" role="status" id="count"></p><div id="results"></div></details></div></section>';
 }
 function updateShelf(){
  const box=document.getElementById('results');if(!box)return;
@@ -143,7 +143,14 @@ function artifact(id){
 function reader(id){
  const p=projects[id],s=p.steps[step];
  return '<section class="interaction" aria-labelledby="walktitle"><p class="kicker accent">'+label(id==='nearby'?'album':p.category)+'</p><h2 id="walktitle">'+label(p.walk)+'</h2>'+(p.guide?'<p>'+label(p.guide)+'</p>':'')+
- '<div class="steps" role="group" aria-label="'+label(p.walk)+'">'+p.steps.map((s,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===step)+'">'+label(s[0])+'</button>').join('')+'</div><div class="study-panel"><div class="study-art">'+artifact(id)+'</div><div class="response" aria-live="polite" aria-atomic="true"><h3>'+label(s[1])+'</h3><p>'+label(s[2])+'</p></div></div></section>';
+ '<div class="steps" role="group" aria-label="'+label(p.walk)+'">'+p.steps.map((s,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===step)+'">'+label(s[0])+'</button>').join('')+'</div><div class="study-panel"><div class="study-art">'+artifact(id)+'</div><div class="response" aria-live="polite" aria-atomic="true"><h3>'+label(s[1])+'</h3>'+(id==='nearby'?'<details><summary>'+label('behind')+'</summary><p>'+label(s[2])+'</p></details>':'<p>'+label(s[2])+'</p>')+'</div></div></section>';
+}
+function bridge(id){
+ if(id!=='onboarding'&&id!=='nearby')return '';
+ const home=id==='onboarding', next=home?'nearby':'onboarding';
+ return '<aside class="bridge"><div><p class="kicker accent">'+label('belonging')+'</p><h2>'+label(projects[next].question)+'</h2>'+
+ link(urlFor('case/'+next,{mode:home?'night':'day'}),projectName(next),'textlink','→')+
+ '</div>'+img(home?'empty-chair.png':'workshop.webp','',home?'pixel':'')+'</aside>';
 }
 function casePage(id){
  const p=projects[id];
@@ -151,10 +158,10 @@ function casePage(id){
  const heroArt=img(p.art,t(altKey),id==='nearby'?'pixel':'',false);
  return '<article class="wrap case"><div class="case-back">'+link(urlFor('selected'),t('back'),'textlink','←')+'</div><header class="case-hero" data-project="'+id+'"><div><p class="kicker accent">'+label(p.category)+'</p><h1>'+esc(projectName(id))+'</h1><p class="case-tag">'+label(p.short)+'</p>'+'</div><figure>'+heroArt+'</figure></header><section class="question"><p class="kicker accent">'+label('question')+'</p><div><h2>'+label(p.question)+'</h2><p>'+label(p.intro)+'</p></div></section>'+
  (p.steps?'<div id="reader">'+reader(id)+'</div>':'')+
- '<div class="notes">'+[['practice',p.notes],['contribution',p.role],['openq',p.open]].filter(x=>x[1]).map(([k,b])=>'<section><h2>'+label(k)+'</h2><p>'+label(b)+'</p></section>').join('')+'</div>'+
+ '<div class="notes">'+[['practice',p.notes],['contribution',p.role],['revised',id==='onboarding'?'curtainLesson':null],['openq',p.open]].filter(x=>x[1]).map(([k,b])=>'<section><h2>'+label(k)+'</h2><p>'+label(b)+'</p></section>').join('')+'</div>'+
  (id==='drama'?'<div class="actions case-links">'+link('https://media.wei-meng.org/corporate-survival-drama-trailer.mp4',t('trailer'),'primary')+link('https://www.freebuilder.net/cases/',t('cases'))+'</div>':'')+
  (id==='nearby'?'<div class="case-links">'+link('https://www.after-hours.work/nearby/',t('visitNearby'),'primary')+'</div>':'')+
- '<section class="ref-list"><p class="kicker accent">'+label('reflection')+'</p>'+p.refs.map(key=>link(baseJournal+'#'+key,t('ref_'+key))).join('')+'</section></article>';
+ '<section class="ref-list"><p class="kicker accent">'+label('reflection')+'</p>'+p.refs.map(key=>link(baseJournal+'#'+key,t('ref_'+key))).join('')+'</section>'+bridge(id)+'</article>';
 }
 let fullPerspective, compactPerspective, scrollFrame;
 function updateCompactSwitch(){
@@ -214,6 +221,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',b===button));
   document.querySelector('.study-art').innerHTML=artifact(current);
   const response=document.querySelector('.response');
+  if(current==='nearby')response.querySelector('details').open=false;
   response.querySelector('h3').textContent=t(selected[1]);
   response.querySelector('p:last-child').textContent=t(selected[2]);
   drawPrints();
