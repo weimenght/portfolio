@@ -100,7 +100,7 @@ section[id],main[id] { scroll-margin-block-start:84px }
 .tile-copy>p:last-child { max-width:56ch }
 .tile:focus-within .tile-art { outline:2px solid var(--red); outline-offset:3px }
 .peer-print,.peer-print canvas { display:block; width:100%; height:100%; background:#252f35; object-fit:cover }
-.strip { margin-top:26px; padding-top:24px; border-top:1px solid var(--line); display:grid; grid-template-columns:30% 1fr; gap:24px; align-items:center }
+.strip { margin-top:clamp(32px,4vw,48px); display:grid; grid-template-columns:30% 1fr; gap:24px; align-items:center }
 .strip .tile-art { aspect-ratio:1.95 }
 .strip .tile-copy { padding:0 }
 .night-lead .tile-art { aspect-ratio:1.85 }
@@ -112,7 +112,7 @@ section[id],main[id] { scroll-margin-block-start:84px }
 .ritual-art img { object-fit:contain; width:34%; height:85% }
 
 .shelf-head,.closing>.wrap { display:flex; justify-content:space-between; align-items:baseline; gap:12px 32px }
-.shelf-head { margin:4px 0 22px }
+.shelf-head { margin:4px 0 8px }
 .shelf-head p,.closing p { margin-top:8px; max-width:62ch }
 .shelf-head .textlink,.closing .textlink { flex-shrink:0 }
 .tools { display:grid; gap:12px }
@@ -217,8 +217,8 @@ footer.fbf { margin:0; padding:32px 0 20px; border-top:1px solid var(--line) }
 .collection-drawer > summary, .response summary {
   cursor:pointer; color:var(--red); padding:12px 0; font-weight:600;
 }
-.collection-drawer { margin-top:20px; border-block:1px solid var(--line) }
-.collection-drawer[open] { padding-bottom:24px }
+.collection-drawer { margin-top:0 }
+.collection-drawer[open] > .tools { margin-top:12px }
 .bridge { display:grid; grid-template-columns:minmax(0,1fr) 28%;
   align-items:center; gap:5%; margin-top:48px; padding:32px 0; border-top:1px solid var(--line) }
 .bridge h2 { font:400 clamp(1.5rem,3vw,2.5rem)/1.18 var(--serif); max-width:26ch; margin:12px 0 20px }
