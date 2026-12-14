@@ -1154,3 +1154,10 @@ Object.assign(copy, {
     '進度已達 100%，布幕卻只拉開了 2%。我一心構思怎樣讓大家合力揭幕，忽略了一個簡單的問題。萬一布幕卡住，誰可以接手？後來，我加設了手動控制，讓主持人也能揭幕。'
   ]
 });
+copy.readerNight = [
+ 'In round glasses, Wei Meng smiles at a sleeping cat in a picture book by lamplight.',
+ '灯光下，戴着圆框眼镜的孟玮看着绘本里熟睡的小猫，微微一笑。',
+ 'A la luz de la lámpara, Wei Meng sonríe al ver un gato dormido en el libro ilustrado.',
+ 'Sota la llum de la làmpada, Wei Meng somriu en veure un gat adormit al llibre il·lustrat.',
+ '燈光下，戴着圓框眼鏡的孟瑋看見繪本中熟睡的小貓，會心微笑。'
+];

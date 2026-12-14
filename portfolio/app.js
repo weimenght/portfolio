@@ -86,7 +86,7 @@ const projects = {
  ['participant','dpTitle','dpBody'],['facilitator','dfTitle','dfBody'],['projection','dsTitle','dsBody']]},
  nearby:{name:'Nearby — Coming Home',category:'ncat',short:'nshort',action:'openNight',art:'family.png',question:'nq',intro:'nintro',walk:'nwalk',guide:'nguide',notes:'ndecision',role:'nrole',open:'nopen',refs:['ls01','ls07','ls02'],steps:[
  ['chain','chainT','chainB','paper-chain.png'],['suitcase','suitT','suitB','suitcase-cat.png'],['chair','chairT','chairB','empty-chair.png']]},
- literacies:{category:'learning',short:'litshort',action:'experiment',art:'journal-picture-book.webp',question:'lq',intro:'lintro',walk:'lwalk',guide:'lguide',notes:'ldecision',role:'lrole',open:'lopen',refs:['l0001','ls04','ls03'],steps:[
+ literacies:{category:'learning',short:'litshort',action:'experiment',get art(){return 'reader-'+mode+'.webp'},question:'lq',intro:'lintro',walk:'lwalk',guide:'lguide',notes:'ldecision',role:'lrole',open:'lopen',refs:['l0001','ls04','ls03'],steps:[
  ['tech','ltTitle','ltBody'],['human','lhTitle','lhBody'],['creative','lcTitle','lcBody']]},
  community:{titleKey:'communityTitle',category:'acat',short:'ashort',action:'openProposal',art:'community-welcome.webp',question:'aq',intro:'aintro',walk:'awalk',refs:['ls03'],steps:[
  ['arrival','at1','ab1'],['community','at2','ab2'],['graduation','at3','ab3']]},
@@ -129,7 +129,7 @@ function updateShelf(){
  box.innerHTML=(list.length?'<ul class="result-grid">'+list.slice(0,expanded?Infinity:4).map(x=>'<li><a href="'+esc(x.url)+'"><strong>'+esc(x.name[idx])+'</strong>'+glyph(x.url.startsWith('#')?'→':'↗')+'<small>'+esc(x.description[idx])+'</small></a></li>').join('')+'</ul>':'<p>'+label('empty')+'</p>')+(list.length>4?'<button class="more" data-more aria-expanded="'+expanded+'">'+label(expanded?'less':'more')+' '+glyph(expanded?'−':'+')+'</button>':'');
 }
 function journalBlock(){
- return '<section id="learning" class="wrap journal-block" tabindex="-1"><figure>'+img('journal-picture-book.webp',t('journalart'))+'</figure><div><p class="kicker accent">'+label('learning')+'</p><h2>'+label('lit')+'</h2><p>'+label('learningExample')+'</p><div class="actions">'+link(urlFor('case/literacies'),t('experiment'),'textlink','→')+link(baseJournal,t('journal'))+'</div></div></section>';
+ return '<section id="learning" class="wrap journal-block" tabindex="-1"><figure>'+img(projects.literacies.art,t(mode==='night'?'readerNight':'journalart'))+'</figure><div><p class="kicker accent">'+label('learning')+'</p><h2>'+label('lit')+'</h2><p>'+label('learningExample')+'</p><div class="actions">'+link(urlFor('case/literacies'),t('experiment'),'textlink','→')+link(baseJournal,t('journal'))+'</div></div></section>';
 }
 function home(){
  return hero()+selected()+shelf()+journalBlock()+'<section class="closing"><div class="wrap"><div><h2>'+label('closeTitle')+'</h2><p>'+label('closeCopy')+'</p></div>'+link(storyURL,t('story'),'textlink')+'</div></section>';
@@ -157,7 +157,7 @@ function bridge(id){
 }
 function casePage(id){
  const p=projects[id];
- const altKey={onboarding:'campusalt',nearby:'familyalt',literacies:'journalart',community:'communityArt',drama:'still'}[id];
+ const altKey={onboarding:'campusalt',nearby:'familyalt',literacies:mode==='night'?'readerNight':'journalart',community:'communityArt',drama:'still'}[id];
  const heroArt=img(p.art,t(altKey),id==='nearby'?'pixel':'',false);
  return '<article class="wrap case"><div class="case-back">'+link(urlFor('selected'),t('back'),'textlink','←')+'</div><header class="case-hero" data-project="'+id+'"><div><p class="kicker accent">'+label(p.category)+'</p><h1>'+esc(projectName(id))+'</h1><p class="case-tag">'+label(p.short)+'</p>'+'</div><figure>'+heroArt+'</figure></header><section class="question"><p class="kicker accent">'+label('question')+'</p><div><h2>'+label(p.question)+'</h2><p>'+label(p.intro)+'</p></div></section>'+
  (p.steps?'<div id="reader">'+reader(id)+'</div>':'')+
