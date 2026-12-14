@@ -38,7 +38,7 @@ section[id],main[id] { scroll-margin-block-start:84px }
 .skip { position:fixed; top:-100px; left:16px; z-index:6; padding:10px 16px; background:var(--ink); color:var(--bg) }
 .skip:focus { top:8px }
 .mast { position:sticky; z-index:4; top:0; border-bottom:1px solid var(--line); background:var(--bg) }
-.mast-in,.identity,.mast nav,.language { display:flex; align-items:center }
+.mast-in,.identity,.mast nav { display:flex; align-items:center }
 .mast-in { gap:12px; min-height:64px; flex-wrap:wrap }
 .identity { gap:9px; min-height:44px; white-space:nowrap }
 .identity img { width:35px; height:35px }
@@ -49,8 +49,14 @@ section[id],main[id] { scroll-margin-block-start:84px }
 .mast nav a,.language { font-size:14px; font-weight:600 }
 .language { position:relative; min-width:76px; min-height:44px; border:1px solid var(--line); border-radius:999px }
 .language svg { position:absolute; left:11px; pointer-events:none }
-.language select { min-width:75px; min-height:44px; padding:0 6px 0 31px; border:0; border-radius:inherit; background:transparent }
-.language option { color:var(--ink); background:var(--bg) }
+.language summary { display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; min-height:42px; padding:0 10px 0 31px; list-style:none; border-radius:inherit }
+.language summary::-webkit-details-marker { display:none }
+.language summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg) }
+.language-options { position:absolute; z-index:1; top:calc(100% + 6px); right:0; width:124px; padding:5px; border:1px solid var(--control-line); border-radius:14px; background:var(--paper); box-shadow:0 8px 20px #0002 }
+.language-options button { display:block; width:100%; min-height:44px; padding:0 12px; text-align:left; border:0; border-radius:9px; background:transparent }
+.language-options button:hover,.language-options button[aria-pressed=true] { background:var(--inset) }
+.language-options button[aria-pressed=true] { color:var(--red); font-weight:700 }
+.language-options button[aria-pressed=true]::after { content:"✓"; float:right }
 [hidden] { display:none!important }
 
 .primary,.textlink,.more,.switch button,.filters button,.steps button {
@@ -285,3 +291,5 @@ section[id],main[id],.interaction,.steps,.collection-drawer,button,a { scroll-ma
 }
 .fbf-row svg { width:1em; height:1em; vertical-align:middle }
 .fbf-row .fbf-ico { min-width:22px; justify-content:center }
+
+.language summary svg { top:13px }
