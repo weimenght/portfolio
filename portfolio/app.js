@@ -113,7 +113,7 @@ function hero(){
 function selected(){
  const night=mode==='night';
  return '<section class="wrap selected" id="selected" tabindex="-1"><h2>'+label(night?'nightselected':'selected')+'</h2>'+
- (night?'<div class="night-story">'+tile('nearby','night-lead')+'<aside class="ritual"><div class="ritual-art">'+img('candles.webp')+img('jar.webp')+'</div><div><p class="kicker">'+label('ahcat')+'</p><h3>After Hours</h3><p>'+label('ahshort')+'</p>'+link('#collections',t('browse'),'textlink','↓')+'</div></aside></div>':
+ (night?'<div class="night-story">'+tile('nearby','night-lead')+'<aside class="ritual"><div class="ritual-art">'+img('candles.webp')+img('jar.webp')+'</div><div><p class="kicker">'+label('ahcat')+'</p><h3>After Hours</h3>'+link('#collections',t('browse'),'textlink','↓')+'</div></aside></div>':
  '<div class="gallery">'+tile('onboarding','feature')+tile('community','community-tile')+'</div>'+tile('drama','strip'))+'</section>';
 }
 function shelf(){
@@ -129,7 +129,7 @@ function updateShelf(){
  box.innerHTML=(list.length?'<ul class="result-grid">'+list.slice(0,expanded?Infinity:4).map(x=>'<li><a href="'+esc(x.url)+'"><strong>'+esc(x.name[idx])+'</strong>'+glyph(x.url.startsWith('#')?'→':'↗')+'<small>'+esc(x.description[idx])+'</small></a></li>').join('')+'</ul>':'<p>'+label('empty')+'</p>')+(list.length>4?'<button class="more" data-more aria-expanded="'+expanded+'">'+label(expanded?'less':'more')+' '+glyph(expanded?'−':'+')+'</button>':'');
 }
 function journalBlock(){
- return '<section id="learning" class="wrap journal-block" tabindex="-1"><figure>'+img(projects.literacies.art,t(mode==='night'?'readerNight':'journalart'))+'</figure><div><p class="kicker accent">'+label('learning')+'</p><h2>'+label('lit')+'</h2><p>'+label('learningExample')+'</p><div class="actions">'+link(urlFor('case/literacies'),t('experiment'),'textlink','→')+link(baseJournal,t('journal'))+'</div></div></section>';
+ return '<section id="learning" class="wrap journal-block" tabindex="-1"><figure>'+img(projects.literacies.art,t(mode==='night'?'readerNight':'journalart'))+'</figure><div><p class="kicker accent">'+label('learning')+'</p><h2>'+label('lit')+'</h2><p>'+label('learningExample')+'</p><div class="actions">'+link(baseJournal,t('journal'),'textlink','→')+link(urlFor('case/literacies'),t('experiment'),'textlink','→')+'</div></div></section>';
 }
 function home(){
  return hero()+selected()+shelf()+journalBlock()+'<section class="closing"><div class="wrap"><div><h2>'+label('closeTitle')+'</h2><p>'+label('closeCopy')+'</p></div>'+link(storyURL,t('story'),'textlink')+'</div></section>';
