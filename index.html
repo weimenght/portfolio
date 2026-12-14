@@ -203,8 +203,19 @@
     /* 01 the dossier: lifts a touch when you reach for it */
     .flip-viewport { transition: transform .5s var(--ease); }
     /* Cards read as objects rather than full-width paragraphs. */
-    #identity-viewport, #whatido, #wk-flip { width:100%; max-width:100%; margin-inline:0 auto; }
-    @media (min-width:768px) { #identity-viewport, #whatido, #wk-flip { width:84%; max-width:620px; } }
+    /* One editorial reading column, shared with Journal and Story. The navigation frame remains wider. */
+    body > main > section { width:100%; max-width:var(--wm-reading,680px); margin-inline:auto; min-width:0; }
+    #identity-viewport, #whatido, #wk-flip { width:100%; max-width:100%; margin-inline:0; }
+    #hero .wm-facts { max-width:100%; }
+    #hero .wm-facts > div { min-width:0; }
+    #hero .wm-facts dd { white-space:normal; overflow-wrap:break-word; }
+    @media (min-width:720px) {
+      #hero .wm-facts { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      #hero .wm-facts > div { padding-right:16px; margin-right:16px; }
+      #hero .wm-facts > div:last-child { margin-right:0; padding-right:0; }
+    }
+    #identity > div:first-child { flex-wrap:wrap; gap:8px 12px; }
+    #hero > p[data-i18n="heroDesc"], .wm-roots { max-width:100%; }
     .flip-inner { grid-template-columns:minmax(0,1fr); }
     .flip-face { min-width:0; }
     #identity-viewport h2, .wk-ph { overflow-wrap:anywhere; text-wrap:balance; }
