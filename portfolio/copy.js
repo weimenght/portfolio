@@ -1141,3 +1141,23 @@ const copy = {
     "一位成員拉出身旁的空椅子，招呼拿著筆記本的新夥伴入座。"
   ]
 };
+
+Object.assign(copy, {
+  belonging: ['Another way to feel welcome','另一种被欢迎的感觉','Otra forma de sentirse en casa','Una altra manera de sentir-se a casa','另一種賓至如歸的感覺'],
+  behind: ['Behind the scene','画面背后','Detrás de la escena','Darrere l’escena','畫面背後'],
+  revised: ['What changed my mind','让我改变想法的一刻','Lo que me hizo cambiar de idea','Què em va fer canviar de parer','令我改變想法的一刻'],
+  curtainLesson: [
+    'The room reached 100%. The curtain opened 2%. I had spent so much time thinking about how everyone could open it together that I had missed a simpler question. If it stalls, who can take over? I added a manual cue for the facilitator.',
+    '进度到了 100%，幕布却只拉开了 2%。我一直在想怎么让大家一起拉开幕布，忽略了一个更简单的问题。万一卡住了，谁能接手？后来，我让主持人也可以手动开幕。',
+    'La sala llegó al 100 %. El telón se abrió un 2 %. Pensé tanto en cómo abrirlo entre todos que olvidé algo sencillo. Si se atasca, ¿quién toma el relevo? Añadí un control manual para quien facilita la sesión.',
+    'La sala va arribar al 100 %. El teló es va obrir un 2 %. Vaig pensar tant en com obrir-lo entre tots que em va passar per alt una pregunta senzilla. Si s’encalla, qui pren el relleu? Vaig afegir un control manual per a qui facilita la sessió.',
+    '進度已達 100%，布幕卻只拉開了 2%。我一心構思怎樣讓大家合力揭幕，忽略了一個簡單的問題。萬一布幕卡住，誰可以接手？後來，我加設了手動控制，讓主持人也能揭幕。'
+  ]
+});
+copy.readerNight = [
+ 'In round glasses, Wei Meng smiles at a sleeping cat in a picture book by lamplight.',
+ '灯光下，戴着圆框眼镜的孟玮看着绘本里熟睡的小猫，微微一笑。',
+ 'A la luz de la lámpara, Wei Meng sonríe al ver un gato dormido en el libro ilustrado.',
+ 'Sota la llum de la làmpada, Wei Meng somriu en veure un gat adormit al llibre il·lustrat.',
+ '燈光下，戴着圓框眼鏡的孟瑋看見繪本中熟睡的小貓，會心微笑。'
+];
