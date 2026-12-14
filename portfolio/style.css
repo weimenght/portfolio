@@ -63,7 +63,16 @@ section[id],main[id] { scroll-margin-block-start:84px }
 .textlink span,.primary span { font-size:18px; line-height:1 }
 .switch { display:inline-flex; align-items:center; border:1px solid var(--control-line); padding:2px; width:max-content; max-width:100% }
 .switch button { border:0; background:transparent; padding:0 14px; font-size:14px }
-#quick-mode button { min-width:44px; padding:0 }
+/* Compact header perspective: visual size is separate from its 44px hit areas. */
+#quick-mode { flex:none }
+#dn2 { position:relative; border:0; padding:0; width:max-content; max-width:none; gap:0 }
+#dn2::before { content:""; position:absolute; inset:4px 0; border:1px solid var(--control-line); border-radius:999px; pointer-events:none }
+#dn2 button { position:relative; isolation:isolate; flex:0 0 44px; width:44px; height:44px; min-width:44px; min-height:44px; padding:0; background:transparent; appearance:none }
+#dn2 button::before { content:""; position:absolute; inset:6px; border-radius:50%; z-index:-1; pointer-events:none }
+#dn2 button[aria-pressed=true]::before { background:var(--btn) }
+#dn2 button svg { width:20px; height:20px; flex:none }
+@media(hover:hover) { #dn2 button[aria-pressed=false]:hover::before { background:var(--inset) } }
+#dn2 button:focus-visible { outline-offset:-2px }
 .actions,.filters,.steps { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
 .actions { gap:8px 22px; margin-top:20px }
 @media(hover:hover) {
