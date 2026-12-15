@@ -1,12 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta name="referrer" content="same-origin"><script data-fbl data-mode="full" src="/fbkit/fb.js?v=b38f0c7885"></script>
+<html lang="en"><head><meta name="referrer" content="same-origin"><script data-fbl data-mode="full" src="/fbkit/fb.js?v=220c3fd751"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Experience design by Wei Meng. Explore workplace learning, stories about belonging and an ongoing creative practice."><link rel="canonical" href="https://wei-meng.org/portfolio/"><meta name="color-scheme" content="light dark">
 <title>Wei Meng — Selected experiences</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=d45d6665bdad">
+<link rel="stylesheet" href="style.css?v=71495ec97d2d">
 <script defer src="copy.js?v=dbeb16006567"></script><script defer src="collections.js?v=dcfdad46f0cc"></script><script defer src="app.js?v=5f57b4c3370d"></script>
 <style id="wm-identity">
+/* WM language control — composed with this shared block into Portfolio.
+   Its palette follows the actual page theme; no product-host selectors are affected. */
+@font-face{font-family:'WMControl';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/g/figtree-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'WMControl';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/g/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'WMControl';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/g/figtree-latin-700-normal.woff2) format('woff2')}
+:root{--wm-lang-bg:#FBF8F2;--wm-lang-hover:#F4EEE3;--wm-lang-ink:#241F1B;--wm-lang-muted:#7A6F63;--wm-lang-line:#DED4C4;--wm-lang-accent:#A4442B;--wm-lang-font:'WMControl',Figtree,system-ui,'PingFang SC','PingFang TC','Microsoft YaHei',sans-serif}
+@media(prefers-color-scheme:dark){html:not([data-mode="day"]){--wm-lang-bg:#221E1A;--wm-lang-hover:#1B1815;--wm-lang-ink:#EDE6DA;--wm-lang-muted:#A79B8C;--wm-lang-line:#3A332C;--wm-lang-accent:#DA8462}}
+html[data-mode="night"]{--wm-lang-bg:#221E1A;--wm-lang-hover:#1B1815;--wm-lang-ink:#EDE6DA;--wm-lang-muted:#A79B8C;--wm-lang-line:#3A332C;--wm-lang-accent:#DA8462}
+html body:has(>header [data-wm-identity])>header :is(button[data-fbl-btn],#lang-toggle-btn){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:6px;min-width:76px;height:44px!important;min-height:44px;padding:0 14px!important;border-radius:999px!important;font:600 12px/1 var(--wm-lang-font)!important;letter-spacing:0!important;color:var(--wm-lang-ink)!important;background:var(--wm-lang-bg)!important;border:1px solid var(--wm-lang-line)!important;transform:none}
+html body:has(>header [data-wm-identity])>header :is(button[data-fbl-btn],#lang-toggle-btn) :is([data-fbl-label],#lang-btn-label){font:inherit!important}
+html body:has(>header [data-wm-identity])>header :is(button[data-fbl-btn],#lang-toggle-btn) svg{width:14px;height:14px;margin:0!important;flex:none;color:var(--wm-lang-muted)!important;stroke:currentColor;stroke-width:1.8}
+html body:has(>header [data-wm-identity])>header :is(button[data-fbl-btn],#lang-toggle-btn).fbl-has::after{color:var(--wm-lang-muted);opacity:1;margin-left:5px;flex:none}
+html body:has(>header [data-wm-identity])>header :is(button[data-fbl-btn],#lang-toggle-btn)[aria-expanded="true"]{border-color:var(--wm-lang-muted)!important;background:var(--wm-lang-hover)!important}
+@media(hover:hover){html body:has(>header [data-wm-identity])>header :is(button[data-fbl-btn],#lang-toggle-btn):hover{border-color:var(--wm-lang-muted)!important;background:var(--wm-lang-hover)!important}}
+@media(max-width:359px){html body:has(>header [data-wm-identity])>header :is(button[data-fbl-btn],#lang-toggle-btn){padding-inline:10px!important}}
+html body:has(>header [data-wm-identity])>header :is(button[data-fbl-btn],#lang-toggle-btn):focus-visible,html body:has(>header [data-wm-identity]) .fbl-menu button:focus-visible{outline:2px solid var(--wm-lang-accent);outline-offset:3px}
+html body:has(>header [data-wm-identity]) .fbl-menu{background:var(--wm-lang-bg);color:var(--wm-lang-ink);border-color:var(--wm-lang-line);border-radius:16px;font:500 14px/1.3 var(--wm-lang-font)}
+html body:has(>header [data-wm-identity]) .fbl-menu button{min-height:44px;border-radius:10px}
+html body:has(>header [data-wm-identity]) .fbl-menu button:hover,html body:has(>header [data-wm-identity]) .fbl-menu button:focus-visible{background:var(--wm-lang-hover)}
+html body:has(>header [data-wm-identity]) .fbl-menu small{font:500 12px/1 var(--wm-lang-font);color:var(--wm-lang-muted)}
+html body:has(>header [data-wm-identity]) .fbl-menu button[aria-checked="true"] small{color:var(--wm-lang-accent)}
+
+/* Header and footer sizes are shared by all four WM pages, including Portfolio.
+   Keep the footer quiet. Reflow controls before reducing the name at narrow widths. */
+:root{--wm-header-signature-size:20px;--wm-footer-signature-size:14px}
+@media(max-width:639px){:root{--wm-header-signature-size:18px;--wm-footer-signature-size:13px}}
+html body>header [data-wm-identity].wm-wordmark{font:700 var(--wm-header-signature-size)/1 'Syne','Figtree',system-ui,sans-serif!important;letter-spacing:-.01em!important}
+html body>footer.fbf .fbf-nm-wm .fbf-name[data-wm-identity]{font:700 var(--wm-footer-signature-size)/1 'Syne','Figtree',system-ui,sans-serif!important;letter-spacing:-.01em!important}
 [data-wm-identity]{--wm-dot-ink:#A4442B;display:inline-block;white-space:nowrap;letter-spacing:-.01em;text-transform:none}
 @media(prefers-color-scheme:dark){html:not([data-mode="day"]) [data-wm-identity]{--wm-dot-ink:#DA8462}}
 html[data-mode="night"] [data-wm-identity]{--wm-dot-ink:#DA8462}
