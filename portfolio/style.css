@@ -39,16 +39,15 @@ section[id],main[id] { scroll-margin-block-start:84px }
 .skip:focus { top:8px }
 .mast { position:sticky; z-index:4; top:0; border-bottom:1px solid var(--line); background:var(--bg) }
 .mast-in,.identity,.mast nav { display:flex; align-items:center }
-.mast-in { gap:8px 12px; min-height:64px; flex-wrap:wrap; padding-block:10px }
+.mast-in { gap:8px 12px; min-height:64px; flex-wrap:wrap }
+.mast > .mast-in { padding-block:10px }
 .identity { gap:9px; min-height:44px; white-space:nowrap }
 .identity img { width:36px; height:36px }
 .identity .wm-wordmark,.fbf-nm-wm .fbf-name { font:700 14px/1 Syne,Figtree,system-ui,sans-serif; letter-spacing:-.01em; white-space:nowrap }
 .identity>span { font-size:13px; color:var(--muted) }
 .mast nav { margin-left:auto; gap:16px; flex-wrap:wrap }
 .mast nav a,.fbf-row a { display:inline-flex; align-items:center; min-height:44px }
-.mast nav a,.language { font-size:14px; font-weight:600 }
-.language { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:76px; min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink); font:600 12px/1 var(--sans) }
-.language svg { width:14px; height:14px; flex:none }
+.mast nav a { font-size:14px; font-weight:600 }
 
 [hidden] { display:none!important }
 
@@ -91,7 +90,7 @@ section[id],main[id] { scroll-margin-block-start:84px }
 @media(hover:hover) {
   .mast nav a:hover,.textlink:hover,.tile:hover h3 a,.result-grid a:hover strong { color:var(--red); text-decoration:underline; text-underline-offset:.2em }
   .primary:hover { background:var(--red); border-color:var(--red); color:var(--bg) }
-  .more:hover,.filters button[aria-pressed=false]:hover,.steps button[aria-pressed=false]:hover,.language:hover { border-color:var(--ink); background:var(--paper) }
+  .more:hover,.filters button[aria-pressed=false]:hover,.steps button[aria-pressed=false]:hover { border-color:var(--ink); background:var(--paper) }
   .switch button[aria-pressed=false]:hover { background:var(--inset) }
 }
 :is(.primary,.more,.switch button,.filters button,.steps button):active { box-shadow:inset 0 0 0 1px currentColor }
@@ -196,7 +195,8 @@ footer.fbf { margin:0; padding:32px 0 20px; border-top:1px solid var(--line) }
   .mast nav a { font-size:13px }
 }
 @media(max-width:680px) {
-  .mast-in { padding-block:4px; gap:0 6px }
+  .mast-in { gap:0 6px }
+  .mast > .mast-in { padding-block:8px }
   .identity img { width:30px; height:30px }
   .language { margin-left:auto; order:2 }
   #quick-mode { order:1; margin-left:auto }
@@ -317,11 +317,6 @@ main h1,main h2 { font-weight:500 }
 main h3 { font-weight:600 }
 :root:lang(zh) { --serif:Fraunces,"Songti SC","Noto Serif CJK SC","Noto Serif SC",serif; --sans:Figtree,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif }
 :root:is(:lang(zh-Hant),:lang(zh-TW),:lang(zh-HK)) { --serif:Fraunces,"Songti TC","Noto Serif CJK TC","Noto Serif TC",serif; --sans:Figtree,"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif }
-html body .fbl-menu { background:var(--paper); color:var(--ink); border-color:var(--line); font:500 14px/1.3 var(--sans) }
-html body .fbl-menu button { min-height:44px }
-html body .fbl-menu button:hover,html body .fbl-menu button:focus-visible { background:var(--bg) }
-html body .fbl-menu small { font:500 12px/1 var(--sans); color:var(--muted) }
-html body .fbl-menu button[aria-checked=true] small { color:var(--red) }
-.mast :is(a,button):focus-visible,footer.fbf a:focus-visible,html body .fbl-menu button:focus-visible { outline:2px solid var(--red); outline-offset:3px }
+.mast :is(a,button):focus-visible,footer.fbf a:focus-visible { outline:2px solid var(--red); outline-offset:3px }
 footer.fbf { font-family:var(--sans) }
-@media(max-width:639px){.identity .wm-wordmark,footer.fbf .fbf-name{font-size:13px}}
+@media(max-width:639px){.identity .wm-wordmark:not([data-wm-identity]),footer.fbf .fbf-name:not([data-wm-identity]){font-size:13px}}
