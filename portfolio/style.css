@@ -43,7 +43,7 @@ section[id],main[id] { scroll-margin-block-start:84px }
 .identity { gap:9px; min-height:44px; white-space:nowrap }
 .identity img { width:36px; height:36px }
 .identity .wm-wordmark,.fbf-nm-wm .fbf-name { font:700 14px/1 Syne,Figtree,system-ui,sans-serif; letter-spacing:-.01em; white-space:nowrap }
-.identity>span { border-left:1px solid var(--line); padding-left:10px; font-size:13px; color:var(--muted) }
+.identity>span { font-size:13px; color:var(--muted) }
 .mast nav { margin-left:auto; gap:16px; flex-wrap:wrap }
 .mast nav a,.fbf-row a { display:inline-flex; align-items:center; min-height:44px }
 .mast nav a,.language { font-size:14px; font-weight:600 }
@@ -72,7 +72,20 @@ section[id],main[id] { scroll-margin-block-start:84px }
 #dn2 button[aria-pressed=true]::before { background:var(--btn) }
 #dn2 button svg { width:20px; height:20px; flex:none }
 @media(hover:hover) { #dn2 button[aria-pressed=false]:hover::before { background:var(--inset) } }
-#dn2 button:focus-visible { outline-offset:-2px }
+/* Paint compact press/focus cues on the 32px disc, never on the 44px touch target. */
+#dn2 button:active { box-shadow:none }
+#dn2 button:active::before { transform:scale(.94) }
+#dn2 button[aria-pressed=false]:active::before { background:var(--inset) }
+#dn2 button:focus-visible { outline:none }
+#dn2 button:focus-visible::after { content:""; position:absolute; inset:6px; border-radius:50%; outline:2px solid var(--red); outline-offset:-2px; pointer-events:none }
+#dn2 button[aria-pressed=true]:focus-visible::after { outline-color:var(--btntext) }
+@media(forced-colors:active) {
+ #dn2 button[aria-pressed=true] { forced-color-adjust:none; outline:none; color:HighlightText }
+ #dn2 button[aria-pressed=true]::before { background:Highlight }
+ #dn2 button[aria-pressed=false]:active::before { forced-color-adjust:none; background:Canvas; outline:1px solid CanvasText; outline-offset:-1px }
+ #dn2 button:focus-visible::after { forced-color-adjust:none; outline-color:CanvasText }
+ #dn2 button[aria-pressed=true]:focus-visible::after { outline-color:HighlightText }
+}
 .actions,.filters,.steps { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
 .actions { gap:8px 22px; margin-top:20px }
 @media(hover:hover) {
@@ -185,7 +198,6 @@ footer.fbf { margin:0; padding:32px 0 20px; border-top:1px solid var(--line) }
 @media(max-width:680px) {
   .mast-in { padding-block:4px; gap:0 6px }
   .identity img { width:30px; height:30px }
-  .identity>span { padding-left:7px }
   .language { margin-left:auto; order:2 }
   #quick-mode { order:1; margin-left:auto }
   .mast.compact .language { margin-left:0 }
