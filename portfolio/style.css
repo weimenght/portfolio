@@ -282,10 +282,10 @@ section[id],main[id],.interaction,.steps,.collection-drawer,button,a { scroll-ma
  .perspective-row .kicker { margin-right:12px }
 }
 
-/* Keep the compact switch in one row, including browsers without :has(). */
+/* Preserve the shared wordmark and full-size controls; flex-wrap allows another row on narrow screens. */
 @media(max-width:370px){
- .mast.compact .wm-wordmark { display:none }
  .mast.compact .mast-in { column-gap:4px }
+ .mast.compact .identity, .mast.compact #quick-mode, .mast.compact .language { flex-shrink:0 }
 }
 @supports not (margin-inline:auto){
  .actions a:first-child { margin-right:16px }
@@ -312,5 +312,4 @@ html body .fbl-menu small { font:500 12px/1 var(--sans); color:var(--muted) }
 html body .fbl-menu button[aria-checked=true] small { color:var(--red) }
 .mast :is(a,button):focus-visible,footer.fbf a:focus-visible,html body .fbl-menu button:focus-visible { outline:2px solid var(--red); outline-offset:3px }
 footer.fbf { font-family:var(--sans) }
-footer.fbf .fbf-name { font:700 14px/1 Syne,var(--sans); letter-spacing:-.01em }
 @media(max-width:639px){.identity .wm-wordmark,footer.fbf .fbf-name{font-size:13px}}
