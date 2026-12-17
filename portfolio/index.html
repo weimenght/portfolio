@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta name="referrer" content="same-origin"><script data-fbl data-mode="full" src="/fbkit/fb.js?v=220c3fd751"></script>
+<html lang="en"><head><meta name="referrer" content="same-origin"><script data-fbl data-mode="full" src="/fbkit/fb.js?v=7d36ab9a75"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Experience design by Wei Meng. Explore workplace learning, stories about belonging and an ongoing creative practice."><link rel="canonical" href="https://wei-meng.org/portfolio/"><meta name="color-scheme" content="light dark">
 <title>Wei Meng — Selected experiences</title>
@@ -50,11 +50,14 @@ body>header a [data-wm-identity].wm-wordmark,body>footer.fbf .fbf-nm-wm .fbf-nam
 [data-wm-identity][data-wm-ready] .wm-i-stem::before{inset:0;clip-path:inset(var(--wm-i-cut) -.15em -.15em -.15em)}
 [data-wm-identity][data-wm-ready] .wm-i-dot{display:block;position:absolute;overflow:hidden;left:var(--wm-dot-left);top:var(--wm-dot-top);width:var(--wm-dot-width);height:var(--wm-dot-height);color:var(--wm-dot-ink)}
 [data-wm-identity][data-wm-ready] .wm-i-dot::before{left:calc(-1 * var(--wm-dot-left));top:calc(-1 * var(--wm-dot-top))}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
  [data-wm-identity][data-wm-ready] .wm-curious-i{transition:transform 200ms cubic-bezier(.2,.7,.3,1)}
+ [data-wm-identity][data-wm-ready].wm-curious-press .wm-curious-i{transform:skewX(-8deg)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
  [data-wm-identity][data-wm-ready].wm-curious-active:hover .wm-curious-i{transform:skewX(-8deg)}
 }
-@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){[data-wm-identity] .wm-curious-i{transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){[data-wm-identity] .wm-curious-i{transform:none;transition:none}}
 @media(forced-colors:active){[data-wm-identity][data-wm-ready] .wm-curious-i{-webkit-text-fill-color:currentColor;transform:none;transition:none}[data-wm-identity][data-wm-ready] :is(.wm-i-stem,.wm-i-dot){display:none}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-in"><a class="identity" href="/"><strong class="wm-wordmark" data-wm-identity lang="en" translate="no"><span>We<span class="wm-curious-i">i<span class="wm-i-stem" aria-hidden="true"></span><span class="wm-i-dot" aria-hidden="true"></span></span></span> <span>Meng</span></strong><span id="portfolio-label">Portfolio</span></a><nav id="nav"></nav><div id="quick-mode" hidden></div><button type="button" class="language" id="lang" data-fbl-btn aria-label="Language"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-code" data-fbl-label>EN</span></button></div></header>
